@@ -1,0 +1,1636 @@
+Project Name,Package Name,Type Name,Method Name,Code Smell
+train-ticket,edu.fudan.common.util,StringUtils,String2Date,Magic Number
+train-ticket,edu.fudan.common.config,SwaggerConfig,createRestApi,Long Statement
+train-ticket,edu.fudan.common.config,SwaggerConfig,apiInfo,Long Statement
+train-ticket,edu.fudan.common.entity,Route,Route,Long Parameter List
+train-ticket,edu.fudan.common.entity,Trip,Trip,Long Parameter List
+train-ticket,edu.fudan.common.entity,Contacts,equals,Long Statement
+train-ticket,edu.fudan.common.entity,Contacts,hashCode,Magic Number
+train-ticket,edu.fudan.common.entity,Contacts,hashCode,Magic Number
+train-ticket,edu.fudan.common.entity,Order,Order,Magic Number
+train-ticket,edu.fudan.common.entity,Order,Order,Magic Number
+train-ticket,edu.fudan.common.entity,Order,equals,Long Statement
+train-ticket,edu.fudan.common.entity,Order,hashCode,Magic Number
+train-ticket,edu.fudan.common.entity,Order,hashCode,Magic Number
+train-ticket,edu.fudan.common.security.jwt,JWTUtil,getTokenFromHeader,Magic Number
+train-ticket,trainFood.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,trainFood.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,trainFood.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,trainFood.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,trainFood.config,SecurityConfig,configure,Long Statement
+train-ticket,notification.service,NotificationServiceImplTest,testPreserveSuccess1,Long Statement
+train-ticket,notification.service,NotificationServiceImplTest,testOrderCreateSuccess1,Long Statement
+train-ticket,notification.service,NotificationServiceImplTest,testOrderChangedSuccess1,Long Statement
+train-ticket,notification.service,NotificationServiceImplTest,testOrderCancelSuccess1,Long Statement
+train-ticket,notification.controller,NotificationControllerTest,testHome,Long Statement
+train-ticket,notification.controller,NotificationControllerTest,testPreserveSuccess,Long Statement
+train-ticket,notification.controller,NotificationControllerTest,testOrderCreateSuccess,Long Statement
+train-ticket,notification.controller,NotificationControllerTest,testOrderChangedSuccess,Long Statement
+train-ticket,notification.controller,NotificationControllerTest,testOrderChangedSuccess,Long Statement
+train-ticket,notification.controller,NotificationControllerTest,testOrderCancelSuccess,Long Statement
+train-ticket,notification.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,notification.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,notification.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,notification.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,notification.config,SecurityConfig,configure,Long Statement
+train-ticket,other.service,OrderOtherServiceImplTest,testGetSoldTickets1,Long Statement
+train-ticket,other.service,OrderOtherServiceImplTest,testGetSoldTickets2,Long Statement
+train-ticket,other.service,OrderOtherServiceImplTest,testAlterOrder2,Long Statement
+train-ticket,other.service,OrderOtherServiceImplTest,testQueryOrdersForRefresh,Long Statement
+train-ticket,other.service,OrderOtherServiceImplTest,testQueryForStationId,Long Statement
+train-ticket,other.service,OrderOtherServiceImplTest,testQueryAlreadySoldOrders,Long Statement
+train-ticket,other.service,OrderOtherServiceImplTest,testCheckSecurityAboutOrder,Long Statement
+train-ticket,other.service,OrderOtherServiceImpl,getSoldTickets,Long Statement
+train-ticket,other.service,OrderOtherServiceImpl,getSoldTickets,Long Statement
+train-ticket,other.service,OrderOtherServiceImpl,create,Long Statement
+train-ticket,other.service,OrderOtherServiceImpl,alterOrder,Long Statement
+train-ticket,other.service,OrderOtherServiceImpl,queryOrders,Complex Conditional
+train-ticket,other.service,OrderOtherServiceImpl,queryOrders,Complex Conditional
+train-ticket,other.service,OrderOtherServiceImpl,queryOrders,Complex Method
+train-ticket,other.service,OrderOtherServiceImpl,queryOrdersForRefresh,Magic Number
+train-ticket,other.service,OrderOtherServiceImpl,queryOrdersForRefresh,Magic Number
+train-ticket,other.service,OrderOtherServiceImpl,queryForStationId,Long Statement
+train-ticket,other.service,OrderOtherServiceImpl,queryAlreadySoldOrders,Complex Method
+train-ticket,other.service,OrderOtherServiceImpl,queryAlreadySoldOrders,Long Statement
+train-ticket,other.service,OrderOtherServiceImpl,queryAlreadySoldOrders,Long Statement
+train-ticket,other.service,OrderOtherServiceImpl,queryAlreadySoldOrders,Long Statement
+train-ticket,other.service,OrderOtherServiceImpl,getOrderPrice,Long Statement
+train-ticket,other.service,OrderOtherServiceImpl,checkSecurityAboutOrder,Complex Conditional
+train-ticket,other.service,OrderOtherServiceImpl,checkSecurityAboutOrder,Long Statement
+train-ticket,other.service,OrderOtherServiceImpl,addNewOrder,Long Statement
+train-ticket,other.service,OrderOtherServiceImpl,addNewOrder,Long Statement
+train-ticket,other.service,OrderOtherServiceImpl,updateOrder,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testHome,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testGetTicketListByDateAndTripId,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testCreateNewOrder,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testAddCreateNewOrder,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testQueryOrders,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testQueryOrders,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testQueryOrdersForRefresh,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testQueryOrdersForRefresh,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testCalculateSoldTicket,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testCalculateSoldTicket,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testGetOrderPrice,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testPayOrder,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testGetOrderById,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testModifyOrder,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testModifyOrder,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testSecurityInfoCheck,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testSecurityInfoCheck,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testSaveOrderInfo,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testUpdateOrder,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testDeleteOrder,Long Statement
+train-ticket,other.controller,OrderOtherControllerTest,testFindAllOrder,Long Statement
+train-ticket,other.controller,OrderOtherController,getTicketListByDateAndTripId,Long Statement
+train-ticket,other.controller,OrderOtherController,createNewOrder,Long Statement
+train-ticket,other.controller,OrderOtherController,calculateSoldTicket,Long Statement
+train-ticket,other.controller,OrderOtherController,securityInfoCheck,Long Statement
+train-ticket,other.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,other.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,other.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,other.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,other.config,SecurityConfig,configure,Long Statement
+train-ticket,other.init,InitData,run,Magic Number
+train-ticket,other.entity,Order,Order,Magic Number
+train-ticket,other.entity,Order,Order,Magic Number
+train-ticket,other.entity,Order,equals,Long Statement
+train-ticket,other.entity,Order,hashCode,Magic Number
+train-ticket,other.entity,Order,hashCode,Magic Number
+train-ticket,adminorder.service,AdminOrderServiceImplTest,testGetAllOrders1,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImplTest,testGetAllOrders1,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImplTest,testGetAllOrders2,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImplTest,testGetAllOrders2,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImplTest,testDeleteOrder1,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImplTest,testDeleteOrder2,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImplTest,testUpdateOrder1,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImplTest,testUpdateOrder2,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImplTest,testAddOrder1,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImplTest,testAddOrder2,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImpl,getAllOrders,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImpl,getAllOrders,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImpl,deleteOrder,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImpl,deleteOrder,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImpl,updateOrder,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImpl,updateOrder,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImpl,addOrder,Long Statement
+train-ticket,adminorder.service,AdminOrderServiceImpl,addOrder,Long Statement
+train-ticket,adminorder.service,FoodServiceImplTest,testCreateFoodOrder2,Long Statement
+train-ticket,adminorder.service,FoodServiceImplTest,testCreateFoodOrder2,Magic Number
+train-ticket,adminorder.service,FoodServiceImplTest,testCreateFoodOrder2,Magic Number
+train-ticket,adminorder.service,FoodServiceImplTest,testDeleteFoodOrder2,Long Statement
+train-ticket,adminorder.service,FoodServiceImplTest,testUpdateFoodOrder2,Long Statement
+train-ticket,adminorder.service,FoodServiceImplTest,testUpdateFoodOrder2,Magic Number
+train-ticket,adminorder.controller,AdminOrderControllerTest,testHome,Long Statement
+train-ticket,adminorder.controller,AdminOrderControllerTest,testGetAllOrders,Long Statement
+train-ticket,adminorder.controller,AdminOrderControllerTest,testAddOrder,Long Statement
+train-ticket,adminorder.controller,AdminOrderControllerTest,testUpdateOrder,Long Statement
+train-ticket,adminorder.controller,AdminOrderControllerTest,testUpdateOrder,Long Statement
+train-ticket,adminorder.controller,AdminOrderControllerTest,testDeleteOrder,Long Statement
+train-ticket,adminorder.controller,AdminOrderControllerTest,testDeleteOrder,Long Statement
+train-ticket,adminorder.controller,FoodControllerTest,testHome,Long Statement
+train-ticket,adminorder.controller,FoodControllerTest,testFindAllFoodOrder,Long Statement
+train-ticket,adminorder.controller,FoodControllerTest,testCreateFoodOrder,Long Statement
+train-ticket,adminorder.controller,FoodControllerTest,testCreateFoodOrder,Long Statement
+train-ticket,adminorder.controller,FoodControllerTest,testUpdateFoodOrder,Long Statement
+train-ticket,adminorder.controller,FoodControllerTest,testUpdateFoodOrder,Long Statement
+train-ticket,adminorder.controller,FoodControllerTest,testDeleteFoodOrder,Long Statement
+train-ticket,adminorder.controller,FoodControllerTest,testFindFoodOrderByOrderId,Long Statement
+train-ticket,adminorder.controller,FoodControllerTest,testGetAllFood,Long Statement
+train-ticket,adminorder.controller,FoodControllerTest,testGetAllFood,Long Statement
+train-ticket,adminorder.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,adminorder.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,adminorder.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,adminorder.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,adminorder.config,SecurityConfig,configure,Long Statement
+train-ticket,verifycode.service,VerifyCodeServiceImplTest,testGetImageCode,Magic Number
+train-ticket,verifycode.service,VerifyCodeServiceImplTest,testGetImageCode,Magic Number
+train-ticket,verifycode.service,VerifyCodeService,getImageCode,Long Parameter List
+train-ticket,verifycode.controller,VerifyCodeControllerTest,testImageCode,Long Statement
+train-ticket,verifycode.controller,VerifyCodeControllerTest,testImageCode,Long Statement
+train-ticket,verifycode.controller,VerifyCodeControllerTest,testImageCode,Magic Number
+train-ticket,verifycode.controller,VerifyCodeControllerTest,testImageCode,Magic Number
+train-ticket,verifycode.controller,VerifyCodeControllerTest,testVerifyCode,Long Statement
+train-ticket,verifycode.controller,VerifyCodeControllerTest,testVerifyCode,Long Statement
+train-ticket,verifycode.controller,VerifyCodeController,imageCode,Magic Number
+train-ticket,verifycode.controller,VerifyCodeController,imageCode,Magic Number
+train-ticket,verifycode.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,verifycode.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,verifycode.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,verifycode.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,verifycode.config,SecurityConfig,configure,Long Statement
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Long Parameter List
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Long Statement
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getImageCode,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,verifyCode,Long Statement
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getRandColor,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getRandColor,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getRandColor,Magic Number
+train-ticket,verifycode.service.impl,VerifyCodeServiceImpl,getRandColor,Magic Number
+train-ticket,travelplan.service,TravelPlanServiceImplTest,testGetTransferSearch,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImplTest,testGetCheapest,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImplTest,testGetCheapest,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImplTest,testGetQuickest,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImplTest,testGetQuickest,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImplTest,testGetMinStation,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImplTest,testGetMinStation,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImpl,getCheapest,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImpl,getCheapest,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImpl,getCheapest,Magic Number
+train-ticket,travelplan.service,TravelPlanServiceImpl,getQuickest,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImpl,getQuickest,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImpl,getQuickest,Magic Number
+train-ticket,travelplan.service,TravelPlanServiceImpl,getMinStation,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImpl,getMinStation,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImpl,getMinStation,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImpl,getMinStation,Magic Number
+train-ticket,travelplan.service,TravelPlanServiceImpl,getRestTicketNumber,Long Parameter List
+train-ticket,travelplan.service,TravelPlanServiceImpl,getRestTicketNumber,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImpl,getRoutePlanResultCheapest,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImpl,getRoutePlanResultQuickest,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImpl,getRoutePlanResultMinStation,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImpl,tripsFromHighSpeed,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImpl,tripsFromNormal,Long Statement
+train-ticket,travelplan.service,TravelPlanServiceImpl,queryTrainTypeByName,Long Statement
+train-ticket,travelplan.controller,TravelPlanControllerTest,testHome,Long Statement
+train-ticket,travelplan.controller,TravelPlanControllerTest,testGetTransferResult,Long Statement
+train-ticket,travelplan.controller,TravelPlanControllerTest,testGetTransferResult,Long Statement
+train-ticket,travelplan.controller,TravelPlanControllerTest,testGetByCheapest,Long Statement
+train-ticket,travelplan.controller,TravelPlanControllerTest,testGetByCheapest,Long Statement
+train-ticket,travelplan.controller,TravelPlanControllerTest,testGetByQuickest,Long Statement
+train-ticket,travelplan.controller,TravelPlanControllerTest,testGetByQuickest,Long Statement
+train-ticket,travelplan.controller,TravelPlanControllerTest,testGetByMinStation,Long Statement
+train-ticket,travelplan.controller,TravelPlanControllerTest,testGetByMinStation,Long Statement
+train-ticket,travelplan.controller,TravelPlanController,getTransferResult,Long Statement
+train-ticket,travelplan.controller,TravelPlanController,getByCheapest,Long Statement
+train-ticket,travelplan.controller,TravelPlanController,getByQuickest,Long Statement
+train-ticket,travelplan.controller,TravelPlanController,getByMinStation,Long Statement
+train-ticket,travelplan.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,travelplan.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,travelplan.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,travelplan.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,travelplan.config,SecurityConfig,configure,Long Statement
+train-ticket,travelplan.entity,TransferTravelInfo,TransferTravelInfo,Long Parameter List
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion1,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion1,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion1,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion1,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion1,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion2,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion2,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion2,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion2,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion2,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion2,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion3,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion3,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion3,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion3,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion3,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testGetPriceByWeightAndRegion3,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testQueryPriceInformation,Long Statement
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testQueryPriceInformation,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testQueryPriceInformation,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testQueryPriceInformation,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testQueryPriceInformation,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testCreateAndModifyPrice1,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testCreateAndModifyPrice1,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testCreateAndModifyPrice1,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testCreateAndModifyPrice1,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testCreateAndModifyPrice2,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testCreateAndModifyPrice2,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testCreateAndModifyPrice2,Magic Number
+train-ticket,consignprice.service,ConsignPriceServiceImplTest,testCreateAndModifyPrice2,Magic Number
+train-ticket,consignprice.controller,ConsignPriceControllerTest,testHome,Long Statement
+train-ticket,consignprice.controller,ConsignPriceControllerTest,testGetPriceByWeightAndRegion,Long Statement
+train-ticket,consignprice.controller,ConsignPriceControllerTest,testGetPriceByWeightAndRegion,Long Statement
+train-ticket,consignprice.controller,ConsignPriceControllerTest,testGetPriceInfo,Long Statement
+train-ticket,consignprice.controller,ConsignPriceControllerTest,testGetPriceConfig,Long Statement
+train-ticket,consignprice.controller,ConsignPriceControllerTest,testModifyPriceConfig,Long Statement
+train-ticket,consignprice.controller,ConsignPriceControllerTest,testModifyPriceConfig,Long Statement
+train-ticket,consignprice.controller,ConsignPriceController,getPriceByWeightAndRegion,Long Statement
+train-ticket,consignprice.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,consignprice.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,consignprice.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,consignprice.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,consignprice.config,SecurityConfig,configure,Long Statement
+train-ticket,consignprice.init,InitData,run,Magic Number
+train-ticket,consignprice.init,InitData,run,Magic Number
+train-ticket,consignprice.init,InitData,run,Magic Number
+train-ticket,food.service,StationFoodServiceImpl,listFoodStoresByStationName,Long Statement
+train-ticket,food.service,StationFoodServiceImpl,getFoodStoresByStationNames,Long Statement
+train-ticket,food.controller,StationFoodControllerTest,testHome,Long Statement
+train-ticket,food.controller,StationFoodControllerTest,testGetAllFoodStores,Long Statement
+train-ticket,food.controller,StationFoodControllerTest,testGetFoodStoresOfStation,Long Statement
+train-ticket,food.controller,StationFoodControllerTest,testGetFoodStoresOfStation,Long Statement
+train-ticket,food.controller,StationFoodControllerTest,testGetFoodStoresByStationNames,Long Statement
+train-ticket,food.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,food.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,food.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,food.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,food.config,SecurityConfig,configure,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImplTest,testGetAllTravels1,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImplTest,testGetAllTravels1,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImplTest,testGetAllTravels2,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImplTest,testGetAllTravels2,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImplTest,testAddTravel1,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImplTest,testAddTravel2,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImplTest,testAddTravel3,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImplTest,testAddTravel4,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImplTest,testUpdateTravel1,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImplTest,testUpdateTravel2,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImplTest,testDeleteTravel1,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImplTest,testDeleteTravel2,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImpl,getAllTravels,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImpl,getAllTravels,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImpl,addTravel,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImpl,checkTravelInfo,Complex Conditional
+train-ticket,admintravel.service,AdminTravelServiceImpl,checkTravelInfo,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImpl,checkTravelInfo,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImpl,checkStationsExists,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImpl,queryTrainTypeByName,Long Statement
+train-ticket,admintravel.service,AdminTravelServiceImpl,getRouteByRouteId,Long Statement
+train-ticket,admintravel.controller,AdminTravelControllerTest,testHome,Long Statement
+train-ticket,admintravel.controller,AdminTravelControllerTest,testGetAllTravels,Long Statement
+train-ticket,admintravel.controller,AdminTravelControllerTest,testAddTravel,Long Statement
+train-ticket,admintravel.controller,AdminTravelControllerTest,testAddTravel,Long Statement
+train-ticket,admintravel.controller,AdminTravelControllerTest,testUpdateTravel,Long Statement
+train-ticket,admintravel.controller,AdminTravelControllerTest,testUpdateTravel,Long Statement
+train-ticket,admintravel.controller,AdminTravelControllerTest,testDeleteTravel,Long Statement
+train-ticket,admintravel.controller,AdminTravelController,addTravel,Long Statement
+train-ticket,admintravel.controller,AdminTravelController,updateTravel,Long Statement
+train-ticket,admintravel.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,admintravel.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,admintravel.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,admintravel.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,admintravel.config,SecurityConfig,configure,Long Statement
+train-ticket,adminuser.service,AdminUserServiceImplTest,testGetAllUsers,Long Statement
+train-ticket,adminuser.service,AdminUserServiceImplTest,testDeleteUser,Long Statement
+train-ticket,adminuser.service,AdminUserServiceImplTest,testUpdateUser,Long Statement
+train-ticket,adminuser.service,AdminUserServiceImplTest,testAddUser,Long Statement
+train-ticket,adminuser.service,AdminUserServiceImpl,getAllUsers,Long Statement
+train-ticket,adminuser.service,AdminUserServiceImpl,deleteUser,Long Statement
+train-ticket,adminuser.service,AdminUserServiceImpl,addUser,Long Statement
+train-ticket,adminuser.controller,AdminUserControllerTest,testHome,Long Statement
+train-ticket,adminuser.controller,AdminUserControllerTest,testGetAllUsers,Long Statement
+train-ticket,adminuser.controller,AdminUserControllerTest,testUpdateUser,Long Statement
+train-ticket,adminuser.controller,AdminUserControllerTest,testUpdateUser,Long Statement
+train-ticket,adminuser.controller,AdminUserControllerTest,testAddUser,Long Statement
+train-ticket,adminuser.controller,AdminUserControllerTest,testDeleteUser,Long Statement
+train-ticket,adminuser.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,adminuser.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,adminuser.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,adminuser.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,adminuser.config,SecurityConfig,configure,Long Statement
+train-ticket,route.service,RouteServiceImplTest,testGetRouteByStartAndTerminal1,Magic Number
+train-ticket,route.service,RouteServiceImplTest,testGetRouteByStartAndTerminal1,Magic Number
+train-ticket,route.service,RouteServiceImpl,createAndModify,Long Statement
+train-ticket,route.service,RouteServiceImpl,createAndModify,Long Statement
+train-ticket,route.service,RouteServiceImpl,createAndModify,Magic Number
+train-ticket,route.service,RouteServiceImpl,getRouteByStartAndEnd,Complex Conditional
+train-ticket,route.service,RouteServiceImpl,getRouteByStartAndEnd,Long Statement
+train-ticket,route.service,RouteServiceImpl,getRouteByStartAndEnd,Long Statement
+train-ticket,route.controller,RouteControllerTest,testHome,Long Statement
+train-ticket,route.controller,RouteControllerTest,testCreateAndModifyRoute,Long Statement
+train-ticket,route.controller,RouteControllerTest,testCreateAndModifyRoute,Long Statement
+train-ticket,route.controller,RouteControllerTest,testDeleteRoute,Long Statement
+train-ticket,route.controller,RouteControllerTest,testQueryById,Long Statement
+train-ticket,route.controller,RouteControllerTest,testQueryAll,Long Statement
+train-ticket,route.controller,RouteControllerTest,testQueryByStartAndTerminal,Long Statement
+train-ticket,route.controller,RouteControllerTest,testQueryByStartAndTerminal,Long Statement
+train-ticket,route.controller,RouteController,createAndModifyRoute,Long Statement
+train-ticket,route.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,route.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,route.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,route.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,route.config,SecurityConfig,configure,Long Statement
+train-ticket,route.entity,Route,Route,Long Parameter List
+train-ticket,com.trainticket.service,PaymentServiceImpl,pay,Long Statement
+train-ticket,com.trainticket.controller,PaymentControllerTest,testHome,Long Statement
+train-ticket,com.trainticket.controller,PaymentControllerTest,testPay,Long Statement
+train-ticket,com.trainticket.controller,PaymentControllerTest,testAddMoney,Long Statement
+train-ticket,com.trainticket.controller,PaymentControllerTest,testQuery,Long Statement
+train-ticket,com.trainticket.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,com.trainticket.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,com.trainticket.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,com.trainticket.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,com.trainticket.config,SecurityConfig,configure,Long Statement
+train-ticket,adminroute.service,AdminRouteServiceImplTest,testGetAllRoutes,Long Statement
+train-ticket,adminroute.service,AdminRouteServiceImplTest,testCreateAndModifyRoute,Long Statement
+train-ticket,adminroute.service,AdminRouteServiceImplTest,testDeleteRoute,Long Statement
+train-ticket,adminroute.service,AdminRouteServiceImpl,getAllRoutes,Long Statement
+train-ticket,adminroute.service,AdminRouteServiceImpl,createAndModifyRoute,Long Statement
+train-ticket,adminroute.service,AdminRouteServiceImpl,createAndModifyRoute,Long Statement
+train-ticket,adminroute.service,AdminRouteServiceImpl,deleteRoute,Long Statement
+train-ticket,adminroute.service,AdminRouteServiceImpl,checkStationsExists,Long Statement
+train-ticket,adminroute.controller,AdminRouteControllerTest,testHome,Long Statement
+train-ticket,adminroute.controller,AdminRouteControllerTest,testGetAllRoutes,Long Statement
+train-ticket,adminroute.controller,AdminRouteControllerTest,testAddRoute,Long Statement
+train-ticket,adminroute.controller,AdminRouteControllerTest,testAddRoute,Long Statement
+train-ticket,adminroute.controller,AdminRouteControllerTest,testDeleteRoute,Long Statement
+train-ticket,adminroute.controller,AdminRouteController,addRoute,Long Statement
+train-ticket,adminroute.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,adminroute.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,adminroute.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,adminroute.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,adminroute.config,SecurityConfig,configure,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImplTest,testQueryForTravel,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImplTest,testQueryForTravel,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImplTest,testQueryForTravel,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImplTest,testQueryForTravel,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImplTest,testQueryForTravel,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImplTest,testQueryForTravel,Magic Number
+train-ticket,fdse.microservice.service,BasicServiceImplTest,testQueryForStationId,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImplTest,testCheckStationExists,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImplTest,testQueryTrainType,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryForTravel,Complex Conditional
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryForTravel,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryForTravel,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryForTravel,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryForTravel,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryForTravel,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryForTravels,Complex Conditional
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryForTravels,Complex Method
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryForTravels,Long Method
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryForTravels,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryForTravels,Magic Number
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryForStationId,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryForStationId,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,checkStationsExists,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,checkStationExists,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryTrainTypeByNames,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryTrainTypeByName,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,getRoutesByRouteIds,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,getRouteByRouteId,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryPriceConfigByRouteIdAndTrainType,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryPriceConfigByRouteIdAndTrainType,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryPriceConfigByRouteIdAndTrainType,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryPriceConfigByRouteIdsAndTrainTypes,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryPriceConfigByRouteIdsAndTrainTypes,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryPriceConfigByRouteIdsAndTrainTypes,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryPriceConfigByRouteIdsAndTrainTypes,Long Statement
+train-ticket,fdse.microservice.service,BasicServiceImpl,queryPriceConfigByRouteIdsAndTrainTypes,Long Statement
+train-ticket,fdse.microservice.service,StationServiceImpl,queryForIdBatch,Long Statement
+train-ticket,fdse.microservice.service,StationServiceImpl,queryByIdBatch,Long Statement
+train-ticket,fdse.microservice.controller,BasicControllerTest,testHome,Long Statement
+train-ticket,fdse.microservice.controller,BasicControllerTest,testQueryForTravel,Long Statement
+train-ticket,fdse.microservice.controller,BasicControllerTest,testQueryForTravel,Long Statement
+train-ticket,fdse.microservice.controller,BasicControllerTest,testQueryForStationId,Long Statement
+train-ticket,fdse.microservice.controller,StationControllerTest,testHome,Long Statement
+train-ticket,fdse.microservice.controller,StationControllerTest,testQuery,Long Statement
+train-ticket,fdse.microservice.controller,StationControllerTest,testCreate,Long Statement
+train-ticket,fdse.microservice.controller,StationControllerTest,testUpdate,Long Statement
+train-ticket,fdse.microservice.controller,StationControllerTest,testDelete,Long Statement
+train-ticket,fdse.microservice.controller,StationControllerTest,testQueryForStationId,Long Statement
+train-ticket,fdse.microservice.controller,StationControllerTest,testQueryForIdBatch,Long Statement
+train-ticket,fdse.microservice.controller,StationControllerTest,testQueryById,Long Statement
+train-ticket,fdse.microservice.controller,StationControllerTest,testQueryForNameBatch,Long Statement
+train-ticket,fdse.microservice.controller,StationController,queryForIdBatch,Long Statement
+train-ticket,fdse.microservice.controller,StationController,queryForNameBatch,Long Statement
+train-ticket,fdse.microservice.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,fdse.microservice.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,fdse.microservice.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,fdse.microservice.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,fdse.microservice.config,SecurityConfig,configure,Long Statement
+train-ticket,fdse.microservice.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,fdse.microservice.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,fdse.microservice.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,fdse.microservice.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,fdse.microservice.config,SecurityConfig,configure,Long Statement
+train-ticket,(default package),TestFlowOne,setUp,Magic Number
+train-ticket,(default package),TestFlowOne,testLogin,Magic Number
+train-ticket,(default package),TestFlowOne,testBooking,Magic Number
+train-ticket,(default package),TestFlowOne,testBooking,Magic Number
+train-ticket,(default package),TestFlowOne,testBooking,Magic Number
+train-ticket,(default package),TestFlowOne,testBooking,Magic Number
+train-ticket,(default package),TestFlowOne,testBooking,Magic Number
+train-ticket,(default package),TestFlowOne,testSelectContacts,Magic Number
+train-ticket,(default package),TestFlowOne,testSelectContacts,Magic Number
+train-ticket,(default package),TestFlowOne,testSelectContacts,Magic Number
+train-ticket,(default package),TestFlowOne,testSelectContacts,Magic Number
+train-ticket,(default package),TestFlowOne,testSelectContacts,Magic Number
+train-ticket,(default package),TestFlowOne,testSelectContacts,Magic Number
+train-ticket,(default package),TestFlowOne,testTicketConfirm,Magic Number
+train-ticket,(default package),TestFlowOne,testTicketPay,Magic Number
+train-ticket,(default package),TestFlowOne,testTicketCollect,Long Statement
+train-ticket,(default package),TestFlowOne,testTicketCollect,Magic Number
+train-ticket,(default package),TestFlowOne,testEnterStation,Long Statement
+train-ticket,(default package),TestFlowOne,testEnterStation,Magic Number
+train-ticket,(default package),TestServiceConfig,setUp,Magic Number
+train-ticket,(default package),TestServiceConfig,testConfig,Magic Number
+train-ticket,(default package),TestServiceConfig,testQueryConfig,Magic Number
+train-ticket,(default package),TestServiceCellect,setUp,Magic Number
+train-ticket,(default package),TestServiceTravel,TravelInfo,Long Parameter List
+train-ticket,(default package),TestServiceTravel,setUp,Magic Number
+train-ticket,(default package),TestServiceTravel,testTravel,Magic Number
+train-ticket,(default package),TestServiceTravel,testQueryTravel,Magic Number
+train-ticket,(default package),TravelInfo,TravelInfo,Long Parameter List
+train-ticket,(default package),TestServiceCancel,setUp,Magic Number
+train-ticket,(default package),TestServiceCancel,login,Magic Number
+train-ticket,(default package),TestServiceCancel,testCheckRefund,Magic Number
+train-ticket,(default package),TestServiceCancel,testTicketCancel,Magic Number
+train-ticket,(default package),TestServiceTicketInfo,setUp,Magic Number
+train-ticket,(default package),TestServiceTicketInfo,testTicketInfo,Long Statement
+train-ticket,(default package),TestServiceTicketInfo,testTicketInfo,Magic Number
+train-ticket,(default package),TestServiceTicketInfo,testTicketInfo,Magic Number
+train-ticket,(default package),TestServiceTicketInfo,testTicketInfo,Magic Number
+train-ticket,(default package),TestServiceInsidePay,setUp,Magic Number
+train-ticket,(default package),TestServiceInsidePay,login,Magic Number
+train-ticket,(default package),TestServiceInsidePay,testInsidePay,Magic Number
+train-ticket,(default package),TestServiceInsidePay,testInsidePayList,Long Statement
+train-ticket,(default package),TestServiceInsidePay,testInsidePayList,Long Statement
+train-ticket,(default package),TestServiceInsidePay,testInsidePayList,Magic Number
+train-ticket,(default package),TestServiceInsidePay,testUserBalance,Long Statement
+train-ticket,(default package),TestServiceInsidePay,testUserBalance,Long Statement
+train-ticket,(default package),TestServiceInsidePay,testUserBalance,Magic Number
+train-ticket,(default package),TestServiceInsidePay,testAddMoney,Long Statement
+train-ticket,(default package),TestServiceInsidePay,testAddMoney,Long Statement
+train-ticket,(default package),TestServiceInsidePay,testAddMoney,Magic Number
+train-ticket,(default package),TestServiceLogin,setUp,Magic Number
+train-ticket,(default package),TestServiceLogin,Users,Long Statement
+train-ticket,(default package),TestServiceLogin,testSignIn,Magic Number
+train-ticket,(default package),TestServicePayment,setUp,Magic Number
+train-ticket,(default package),TestServicePayment,login,Magic Number
+train-ticket,(default package),TestServicePayment,testPayment,Magic Number
+train-ticket,(default package),TestServicePayment,testPaymentList,Long Statement
+train-ticket,(default package),TestServicePayment,testPaymentList,Magic Number
+train-ticket,(default package),TestServiceSSO,setUp,Magic Number
+train-ticket,(default package),TestServiceSecurity,setUp,Magic Number
+train-ticket,(default package),TestServiceSecurity,testSecurity,Magic Number
+train-ticket,(default package),TestServiceSecurity,testSecurityCheck,Magic Number
+train-ticket,(default package),TestServiceRebook,setUp,Magic Number
+train-ticket,(default package),TestServiceRebook,login,Magic Number
+train-ticket,(default package),TestServiceRebook,getOrders,Magic Number
+train-ticket,(default package),TestServiceRebook,testTicketRebook,Magic Number
+train-ticket,(default package),TestServiceRebook,testTicketRebook,Magic Number
+train-ticket,(default package),TestServiceRebook,testTicketRebook,Magic Number
+train-ticket,(default package),TestServiceRebook,testTicketRebook,Magic Number
+train-ticket,(default package),TestServiceTravel2,setUp,Magic Number
+train-ticket,(default package),TestServiceTravel2,testTravel2,Magic Number
+train-ticket,(default package),TestServiceTravel2,testQueryTravel2,Long Statement
+train-ticket,(default package),TestServiceTravel2,testQueryTravel2,Magic Number
+train-ticket,(default package),TestServiceRegister,setUp,Magic Number
+train-ticket,(default package),TestServiceRegister,testRegister,Magic Number
+train-ticket,(default package),TestServiceRegister,testRegisterLogin,Magic Number
+train-ticket,(default package),TestServiceTrain,setUp,Magic Number
+train-ticket,(default package),TestServiceTrain,testTrain,Magic Number
+train-ticket,(default package),TestServiceTrain,testQueryTrain,Magic Number
+train-ticket,(default package),TestServiceNotification,setUp,Magic Number
+train-ticket,(default package),TestServiceNotification,testNotification,Magic Number
+train-ticket,(default package),TestFlowTwoPay,setUp,Magic Number
+train-ticket,(default package),TestFlowTwoPay,testLogin,Magic Number
+train-ticket,(default package),TestFlowTwoPay,testViewOrders,Magic Number
+train-ticket,(default package),TestFlowTwoPay,testPayOrder,Magic Number
+train-ticket,(default package),TestFlowTwoPay,testPayOrder,Magic Number
+train-ticket,(default package),TestServicePrice,setUp,Magic Number
+train-ticket,(default package),TestServicePrice,testPrice,Magic Number
+train-ticket,(default package),TestServicePrice,testQueryPrice,Magic Number
+train-ticket,(default package),TestServiceContacts,setUp,Magic Number
+train-ticket,(default package),TestServiceContacts,testContacts,Magic Number
+train-ticket,(default package),TestServiceStation,setUp,Magic Number
+train-ticket,(default package),TestServiceStation,testStation,Magic Number
+train-ticket,(default package),TestServiceStation,testQueryStation,Long Statement
+train-ticket,(default package),TestServiceStation,testQueryStation,Magic Number
+train-ticket,(default package),TestServiceBasicInfo,setUp,Magic Number
+train-ticket,(default package),TestServiceBasicInfo,testBasicInfo,Long Statement
+train-ticket,(default package),TestServiceBasicInfo,testBasicInfo,Long Statement
+train-ticket,(default package),TestServiceBasicInfo,testBasicInfo,Magic Number
+train-ticket,(default package),TestServiceBasicInfo,testBasicInfo,Magic Number
+train-ticket,(default package),TestServiceBasicInfo,testBasicInfo,Magic Number
+train-ticket,(default package),TestFlowTwoRebook,setUp,Magic Number
+train-ticket,(default package),TestFlowTwoRebook,testLogin,Magic Number
+train-ticket,(default package),TestFlowTwoRebook,testViewOrders,Magic Number
+train-ticket,(default package),TestFlowTwoRebook,testChangeOrder,Magic Number
+train-ticket,(default package),TestFlowTwoRebook,testChangeOrder,Magic Number
+train-ticket,(default package),TestFlowTwoRebook,testChangeOrder,Magic Number
+train-ticket,(default package),TestFlowTwoRebook,testChangeOrder,Magic Number
+train-ticket,(default package),TestFlowTwoRebook,testTicketRebook,Magic Number
+train-ticket,(default package),TestFlowTwoRebook,testTicketRebook,Magic Number
+train-ticket,(default package),TestFlowTwoRebook,testTicketRebook,Magic Number
+train-ticket,(default package),TestFlowTwoRebook,testTicketRebook,Magic Number
+train-ticket,(default package),TestFlowTwoRebook,testTicketRebook,Magic Number
+train-ticket,(default package),TestServiceExecute,setUp,Magic Number
+train-ticket,(default package),TestServiceExecute,testExecute,Magic Number
+train-ticket,(default package),TestServiceOrders,setUp,Magic Number
+train-ticket,org.services.analysis,Test,main,Long Statement
+train-ticket,org.services.analysis,TraceTranslator,main,Complex Conditional
+train-ticket,org.services.analysis,TraceTranslator,main,Complex Conditional
+train-ticket,org.services.analysis,TraceTranslator,main,Complex Method
+train-ticket,org.services.analysis,TraceTranslator,main,Long Method
+train-ticket,org.services.analysis,TraceTranslator,findSrcClock,Long Parameter List
+train-ticket,org.services.analysis,TraceTranslator,sortLog,Complex Method
+train-ticket,org.services.analysis,TraceTranslator,setChilds,Complex Method
+train-ticket,org.services.analysis,TraceTranslator,traverse,Complex Method
+train-ticket,org.services.analysis,TraceTranslator,compareLog,Complex Method
+train-ticket,org.services.analysis,TraceTranslator,clock2,Complex Method
+train-ticket,org.services.analysis,TraceTranslator,clock2,Long Statement
+train-ticket,org.services.analysis,TraceTranslator,clock2,Long Statement
+train-ticket,org.services.analysis,TraceTranslator,clock2,Long Statement
+train-ticket,org.services.analysis,TraceTranslator,clock2,Long Statement
+train-ticket,org.services.analysis,TraceTranslator,clock,Complex Method
+train-ticket,org.services.analysis,TraceTranslator,readFile,Empty catch clause
+train-ticket,org.services.analysis,TraceTranslator,write,Empty catch clause
+train-ticket,org.services.analysis,TraceTranslator,writeFile,Complex Method
+train-ticket,org.services.analysis,TraceTranslator,writeFile,Empty catch clause
+train-ticket,org.services.analysis,TraceTranslator,writeFile,Long Method
+train-ticket,org.services.analysis,TraceTranslator,writeFile,Long Parameter List
+train-ticket,org.services.analysis,TraceTranslator,writeFile,Long Statement
+train-ticket,org.services.analysis,TraceTranslator,writeFile,Long Statement
+train-ticket,org.services.analysis,Clock,Clock,Long Parameter List
+train-ticket,org.services.analysis,Clock,isSrc,Long Parameter List
+train-ticket,org.services.analysis,CallAnalysis,main,Complex Method
+train-ticket,org.services.analysis,CallAnalysis,main,Long Method
+train-ticket,org.services.analysis,CallAnalysis,main,Long Statement
+train-ticket,org.services.analysis,CallAnalysis,main,Long Statement
+train-ticket,org.services.analysis,CallAnalysis,readFile,Empty catch clause
+train-ticket,org.myproject.ms.monitoring.trace,DChainer,DChainer,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.trace,DChainer,DChainer,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.trace,DChainer,DChainer,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.trace,DChainer,DChainer,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.trace,DChainer,detach,Long Statement
+train-ticket,org.myproject.ms.monitoring.trace,DChainer,close,Long Statement
+train-ticket,org.myproject.ms.monitoring.trace,DChainer,createChild,Long Statement
+train-ticket,org.myproject.ms.monitoring.trace,DChainer,createChild,Long Statement
+train-ticket,org.myproject.ms.monitoring.trace,DChainer,sampledSpan,Long Statement
+train-ticket,org.myproject.ms.monitoring,Item,Item,Long Parameter List
+train-ticket,org.myproject.ms.monitoring,Item,Item,Long Parameter List
+train-ticket,org.myproject.ms.monitoring,Item,Item,Long Statement
+train-ticket,org.myproject.ms.monitoring,Item,Item,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,stop,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,stop,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,getAccumulatedMillis,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,getAccumulatedMicros,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,getAccumulatedMicros,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,traceIdString,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,traceIdString,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,traceIdString,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,idToHex,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexLong,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexByte,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexByte,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,writeHexByte,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,hexToId,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,hexToId,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,hexToId,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,hexToId,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,hexToId,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,hexToId,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,toString,Long Statement
+train-ticket,org.myproject.ms.monitoring,Item,hashCode,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,hashCode,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,hashCode,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,hashCode,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,hashCode,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,hashCode,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,hashCode,Magic Number
+train-ticket,org.myproject.ms.monitoring,Item,from,Long Statement
+train-ticket,org.myproject.ms.monitoring,SpanBuilder,from,Long Statement
+train-ticket,org.myproject.ms.monitoring,Log,hashCode,Magic Number
+train-ticket,org.myproject.ms.monitoring,Log,hashCode,Magic Number
+train-ticket,org.myproject.ms.monitoring,Log,hashCode,Magic Number
+train-ticket,org.myproject.ms.monitoring.atcfg,TraceAutoConfiguration,sleuthTracer,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.atcfg,TraceEnvironmentPostProcessor,postProcessEnvironment,Long Statement
+train-ticket,org.myproject.ms.monitoring.mtc,ChainMetricsAtcfg,spanReporterCounterService,Long Statement
+train-ticket,org.myproject.ms.monitoring.mtc,ChainMetricsAtcfg,getMatchOutcome,Long Identifier
+train-ticket,org.myproject.ms.monitoring.mtc,ChainMetricsAtcfg,getMatchOutcome,Long Statement
+train-ticket,org.myproject.ms.monitoring.mtc,CounterServiceSpanReporterConfig,spanReporterCounterService,Long Statement
+train-ticket,org.myproject.ms.monitoring.mtc,PickMetricIfMetricsIsMissing,getMatchOutcome,Long Identifier
+train-ticket,org.myproject.ms.monitoring.mtc,PickMetricIfMetricsIsMissing,getMatchOutcome,Long Statement
+train-ticket,org.myproject.ms.monitoring.spl,PBSamp,PBSamp,Magic Number
+train-ticket,org.myproject.ms.monitoring.spl,PBSamp,PBSamp,Magic Number
+train-ticket,org.myproject.ms.monitoring.spl,PBSamp,isSampled,Magic Number
+train-ticket,org.myproject.ms.monitoring.spl,PBSamp,isSampled,Magic Number
+train-ticket,org.myproject.ms.monitoring.instrument.rest,SHCStra,logCurrentStateOfHysrixPlugins,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.rest,SHCStra,call,Complex Method
+train-ticket,org.myproject.ms.monitoring.instrument.rest,HystrixTraceCallable,call,Complex Method
+train-ticket,org.myproject.ms.monitoring.instrument.rest,TComm,run,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.rest,TComm,run,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.rest,TComm,run,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.web,TSDBPProcess,postProcessBeforeInitialization,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.web,TFilter,TFilter,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.instrument.web,TFilter,TFilter,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.instrument.web,TFilter,doFilter,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.web,TFilter,processErrorRequest,Long Identifier
+train-ticket,org.myproject.ms.monitoring.instrument.web,TFilter,createSpanIfRequestNotHandled,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.web,TFilter,detachOrCloseSpans,Complex Conditional
+train-ticket,org.myproject.ms.monitoring.instrument.web,TFilter,detachOrCloseSpans,Complex Method
+train-ticket,org.myproject.ms.monitoring.instrument.web,TFilter,errorAlreadyHandled,Long Identifier
+train-ticket,org.myproject.ms.monitoring.instrument.web,TFilter,createSpan,Complex Method
+train-ticket,org.myproject.ms.monitoring.instrument.web,TFilter,addResponseTags,Complex Conditional
+train-ticket,org.myproject.ms.monitoring.instrument.web,TFilter,addResponseTags,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.web,TFilter,addResponseTags,Magic Number
+train-ticket,org.myproject.ms.monitoring.instrument.web,TFilter,addResponseTags,Magic Number
+train-ticket,org.myproject.ms.monitoring.instrument.web,TFilter,addResponseTags,Magic Number
+train-ticket,org.myproject.ms.monitoring.instrument.web,THInter,afterConcurrentHandlingStarted,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.web,TWAConf,traceFilter,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.instrument.web,HTKInject,addRequestTags,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.instrument.web,HTKInject,addRequestTags,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.instrument.web,ZHSExtra,spanId,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.web,ZHSExtra,buildParentSpan,Complex Method
+train-ticket,org.myproject.ms.monitoring.instrument.web,ZHSExtra,buildParentSpan,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.web,ZHSExtra,buildParentSpan,Magic Number
+train-ticket,org.myproject.ms.monitoring.instrument.web,TWAsp,markRequestForSpanClosing,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.instrument.web.client,ATHRInter,addRequestTags,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.web.client,TWCAConf,init,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.web.client,TraceInterceptorConfiguration,init,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.web.client,TACHRFW,TACHRFW,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.web.client,TACHRFW,TACHRFW,Long Identifier
+train-ticket,org.myproject.ms.monitoring.instrument.web.client,TACHRFW,TACHRFW,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.instrument.web.client,TACHRFW,defaultClientHttpRequestFactory,Long Identifier
+train-ticket,org.myproject.ms.monitoring.instrument.web.client,TARTemp,doExecute,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.web.client,TARTemp,addCallback,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.web.client,TWACAConf,traceAsyncClientHttpRequestFactory,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.web.client,TWACAConf,defaultClientHttpRequestFactory,Long Identifier
+train-ticket,org.myproject.ms.monitoring.instrument.schedl,TSAspect,traceBackgroundThread,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.schedl,TSAspect,traceBackgroundThread,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.msg,TSIAConf,traceChannelInterceptor,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.instrument.msg,HBMInject,addPayloadAnnotations,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.msg,HBMInject,addPayloadAnnotations,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.msg,HBMExtra,extractSpanFromHeaders,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.msg,HBMExtra,extractSpanFromHeaders,Magic Number
+train-ticket,org.myproject.ms.monitoring.instrument.async,SCTCall,SCTCall,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.instrument.async,TAAsp,traceBackgroundThread,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.async,TAAsp,traceBackgroundThread,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.async,TEServ,TEServ,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.instrument.async,LCTRun,LCTRun,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.instrument.async,LCTRun,startSpan,Long Statement
+train-ticket,org.myproject.ms.monitoring.instrument.async,SCTRun,SCTRun,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.instrument.async,LCTCall,LCTCall,Long Parameter List
+train-ticket,org.myproject.ms.monitoring.instrument.async,LCTCall,startSpan,Long Statement
+train-ticket,org.myproject.ms.monitoring.antn,SleuthAdvisorConfig,getClassFilter,Long Statement
+train-ticket,org.myproject.ms.monitoring.antn,SleuthAdvisorConfig,matches,Long Statement
+train-ticket,org.myproject.ms.monitoring.antn,AnnotationClassOrMethodOrArgsPointcut,getClassFilter,Long Statement
+train-ticket,org.myproject.ms.monitoring.antn,AnnotationClassOrMethodOrArgsPointcut,matches,Long Statement
+train-ticket,org.myproject.ms.monitoring.antn,SleuthInterceptor,invoke,Complex Method
+train-ticket,org.myproject.ms.monitoring.antn,SleuthInterceptor,logEvent,Long Statement
+train-ticket,org.myproject.ms.monitoring.antn,SpanTagAnnotationHandler,addAnnotatedParameters,Long Statement
+train-ticket,org.myproject.ms.monitoring.antn,SpanTagAnnotationHandler,getAnnotationsFromInterfaces,Long Identifier
+train-ticket,org.myproject.ms.monitoring.antn,SpanTagAnnotationHandler,getAnnotationsFromInterfaces,Long Statement
+train-ticket,org.myproject.ms.monitoring.antn,SpanTagAnnotationHandler,methodsAreTheSame,Long Statement
+train-ticket,org.myproject.ms.monitoring.antn,SpanTagAnnotationHandler,mergeAnnotatedMethodsIfNecessary,Long Identifier
+train-ticket,org.myproject.ms.monitoring.antn,SpanTagAnnotationHandler,mergeAnnotatedMethodsIfNecessary,Long Statement
+train-ticket,org.myproject.ms.monitoring.antn,SpanTagAnnotationHandler,mergeAnnotatedParameters,Long Identifier
+train-ticket,org.myproject.ms.monitoring.antn,DefaultSpanCreator,createSpan,Long Statement
+train-ticket,org.myproject.ms.monitoring.antn,SleuthAnnotationUtils,findAnnotation,Long Statement
+train-ticket,delivery.mq,RabbitReceive,process,Long Statement
+train-ticket,travel2.service,TravelServiceImplTest,testGetRouteByTripId2,Long Statement
+train-ticket,travel2.service,TravelServiceImplTest,testGetTrainTypeByTripId,Long Statement
+train-ticket,travel2.service,TravelServiceImplTest,testQuery,Long Statement
+train-ticket,travel2.service,TravelServiceImplTest,testQuery,Long Statement
+train-ticket,travel2.service,TravelServiceImplTest,testGetTripAllDetailInfo,Long Statement
+train-ticket,travel2.service,TravelServiceImplTest,testGetTripAllDetailInfo,Long Statement
+train-ticket,travel2.service,TravelServiceImplTest,testGetTripAllDetailInfo,Magic Number
+train-ticket,travel2.service,TravelServiceImplTest,testAdminQueryAll1,Long Statement
+train-ticket,travel2.service,TravelServiceImplTest,testAdminQueryAll1,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,getRouteByTripId,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,getTrainTypeByTripId,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,getTrainTypeByTripId,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,getTripByRoute,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,create,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,query,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,getTripAllDetailInfo,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,getTripAllDetailInfo,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,getTicketsByBatch,Long Parameter List
+train-ticket,travel2.service,TravelServiceImpl,getTicketsByBatch,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,getTickets,Long Parameter List
+train-ticket,travel2.service,TravelServiceImpl,getTickets,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,setResponse,Long Parameter List
+train-ticket,travel2.service,TravelServiceImpl,setResponse,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,setResponse,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,setResponse,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,setResponse,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,setResponse,Magic Number
+train-ticket,travel2.service,TravelServiceImpl,setResponse,Magic Number
+train-ticket,travel2.service,TravelServiceImpl,setResponse,Magic Number
+train-ticket,travel2.service,TravelServiceImpl,setResponse,Magic Number
+train-ticket,travel2.service,TravelServiceImpl,getTrainTypeByName,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,getRouteByRouteId,Long Statement
+train-ticket,travel2.service,TravelServiceImpl,getRestTicketNumber,Long Parameter List
+train-ticket,travel2.service,TravelServiceImpl,getRestTicketNumber,Long Statement
+train-ticket,travel2.controller,TravelControllerTest,testHome,Long Statement
+train-ticket,travel2.controller,TravelControllerTest,testGetTrainTypeByTripId,Long Statement
+train-ticket,travel2.controller,TravelControllerTest,testGetRouteByTripId,Long Statement
+train-ticket,travel2.controller,TravelControllerTest,testGetTripsByRouteId,Long Statement
+train-ticket,travel2.controller,TravelControllerTest,testCreateTrip,Long Statement
+train-ticket,travel2.controller,TravelControllerTest,testRetrieve,Long Statement
+train-ticket,travel2.controller,TravelControllerTest,testUpdateTrip,Long Statement
+train-ticket,travel2.controller,TravelControllerTest,testDeleteTrip,Long Statement
+train-ticket,travel2.controller,TravelControllerTest,testQueryInfo1,Long Statement
+train-ticket,travel2.controller,TravelControllerTest,testQueryInfo2,Long Statement
+train-ticket,travel2.controller,TravelControllerTest,testGetTripAllDetailInfo,Long Statement
+train-ticket,travel2.controller,TravelControllerTest,testGetTripAllDetailInfo,Long Statement
+train-ticket,travel2.controller,TravelControllerTest,testQueryAll,Long Statement
+train-ticket,travel2.controller,TravelControllerTest,testAdminQueryAll,Long Statement
+train-ticket,travel2.controller,Travel2Controller,queryInfo,Complex Conditional
+train-ticket,travel2.controller,Travel2Controller,queryInfo,Long Statement
+train-ticket,travel2.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,travel2.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,travel2.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,travel2.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,travel2.config,SecurityConfig,configure,Long Statement
+train-ticket,travel2.entity,Trip,Trip,Long Parameter List
+train-ticket,order.service,OrderServiceImplTest,testGetSoldTickets1,Long Statement
+train-ticket,order.service,OrderServiceImplTest,testGetSoldTickets2,Long Statement
+train-ticket,order.service,OrderServiceImplTest,testAlterOrder2,Long Statement
+train-ticket,order.service,OrderServiceImplTest,testQueryOrdersForRefresh,Long Statement
+train-ticket,order.service,OrderServiceImplTest,testQueryForStationId,Long Statement
+train-ticket,order.service,OrderServiceImplTest,testQueryAlreadySoldOrders,Long Statement
+train-ticket,order.service,OrderServiceImpl,getSoldTickets,Long Statement
+train-ticket,order.service,OrderServiceImpl,getSoldTickets,Long Statement
+train-ticket,order.service,OrderServiceImpl,create,Long Statement
+train-ticket,order.service,OrderServiceImpl,queryOrders,Complex Conditional
+train-ticket,order.service,OrderServiceImpl,queryOrders,Complex Conditional
+train-ticket,order.service,OrderServiceImpl,queryOrders,Complex Method
+train-ticket,order.service,OrderServiceImpl,queryOrdersForRefresh,Magic Number
+train-ticket,order.service,OrderServiceImpl,queryOrdersForRefresh,Magic Number
+train-ticket,order.service,OrderServiceImpl,queryForStationId,Long Statement
+train-ticket,order.service,OrderServiceImpl,queryAlreadySoldOrders,Complex Method
+train-ticket,order.service,OrderServiceImpl,queryAlreadySoldOrders,Long Statement
+train-ticket,order.service,OrderServiceImpl,getOrderPrice,Long Statement
+train-ticket,order.service,OrderServiceImpl,checkSecurityAboutOrder,Complex Conditional
+train-ticket,order.service,OrderServiceImpl,checkSecurityAboutOrder,Long Statement
+train-ticket,order.service,OrderServiceImpl,addNewOrder,Long Statement
+train-ticket,order.controller,OrderControllerTest,testHome,Long Statement
+train-ticket,order.controller,OrderControllerTest,testGetTicketListByDateAndTripId,Long Statement
+train-ticket,order.controller,OrderControllerTest,testCreateNewOrder,Long Statement
+train-ticket,order.controller,OrderControllerTest,testAddCreateNewOrder,Long Statement
+train-ticket,order.controller,OrderControllerTest,testQueryOrders,Long Statement
+train-ticket,order.controller,OrderControllerTest,testQueryOrders,Long Statement
+train-ticket,order.controller,OrderControllerTest,testQueryOrdersForRefresh,Long Statement
+train-ticket,order.controller,OrderControllerTest,testQueryOrdersForRefresh,Long Statement
+train-ticket,order.controller,OrderControllerTest,testCalculateSoldTicket,Long Statement
+train-ticket,order.controller,OrderControllerTest,testCalculateSoldTicket,Long Statement
+train-ticket,order.controller,OrderControllerTest,testGetOrderPrice,Long Statement
+train-ticket,order.controller,OrderControllerTest,testPayOrder,Long Statement
+train-ticket,order.controller,OrderControllerTest,testGetOrderById,Long Statement
+train-ticket,order.controller,OrderControllerTest,testModifyOrder,Long Statement
+train-ticket,order.controller,OrderControllerTest,testModifyOrder,Long Statement
+train-ticket,order.controller,OrderControllerTest,testSecurityInfoCheck,Long Statement
+train-ticket,order.controller,OrderControllerTest,testSecurityInfoCheck,Long Statement
+train-ticket,order.controller,OrderControllerTest,testSaveOrderInfo,Long Statement
+train-ticket,order.controller,OrderControllerTest,testUpdateOrder,Long Statement
+train-ticket,order.controller,OrderControllerTest,testDeleteOrder,Long Statement
+train-ticket,order.controller,OrderControllerTest,testFindAllOrder,Long Statement
+train-ticket,order.controller,OrderController,getTicketListByDateAndTripId,Long Statement
+train-ticket,order.controller,OrderController,createNewOrder,Long Statement
+train-ticket,order.controller,OrderController,calculateSoldTicket,Long Statement
+train-ticket,order.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,order.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,order.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,order.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,order.config,SecurityConfig,configure,Long Statement
+train-ticket,order.init,InitData,run,Magic Number
+train-ticket,order.init,InitData,run,Magic Number
+train-ticket,order.init,InitData,run,Magic Number
+train-ticket,order.init,InitData,run,Magic Number
+train-ticket,order.init,InitData,run,Magic Number
+train-ticket,order.init,InitData,run,Magic Number
+train-ticket,order.entity,Order,Order,Magic Number
+train-ticket,order.entity,Order,Order,Magic Number
+train-ticket,order.entity,Order,equals,Long Statement
+train-ticket,order.entity,Order,hashCode,Magic Number
+train-ticket,order.entity,Order,hashCode,Magic Number
+train-ticket,gateway,GatewayConfiguration,initBlockHandlers,Long Statement
+train-ticket,gateway,GatewayConfiguration,initGatewayRules,Long Statement
+train-ticket,gateway,GatewayConfiguration,initGatewayRules,Magic Number
+train-ticket,security.service,SecurityServiceImplTest,testDeleteSecurityConfig1,Long Statement
+train-ticket,security.service,SecurityServiceImplTest,testDeleteSecurityConfig2,Long Statement
+train-ticket,security.service,SecurityServiceImplTest,testCheck,Long Statement
+train-ticket,security.service,SecurityServiceImpl,addNewSecurityConfig,Long Statement
+train-ticket,security.service,SecurityServiceImpl,modifySecurityConfig,Long Statement
+train-ticket,security.service,SecurityServiceImpl,deleteSecurityConfig,Long Statement
+train-ticket,security.service,SecurityServiceImpl,check,Long Statement
+train-ticket,security.service,SecurityServiceImpl,check,Long Statement
+train-ticket,security.service,SecurityServiceImpl,getSecurityOrderInfoFromOrder,Long Statement
+train-ticket,security.service,SecurityServiceImpl,getSecurityOrderInfoFromOrder,Long Statement
+train-ticket,security.service,SecurityServiceImpl,getSecurityOrderOtherInfoFromOrder,Long Statement
+train-ticket,security.service,SecurityServiceImpl,getSecurityOrderOtherInfoFromOrder,Long Statement
+train-ticket,security.controller,SecurityControllerTest,testHome,Long Statement
+train-ticket,security.controller,SecurityControllerTest,testFindAllSecurityConfig,Long Statement
+train-ticket,security.controller,SecurityControllerTest,testCreate,Long Statement
+train-ticket,security.controller,SecurityControllerTest,testCreate,Long Statement
+train-ticket,security.controller,SecurityControllerTest,testUpdate,Long Statement
+train-ticket,security.controller,SecurityControllerTest,testUpdate,Long Statement
+train-ticket,security.controller,SecurityControllerTest,testDelete,Long Statement
+train-ticket,security.controller,SecurityControllerTest,testDelete,Long Statement
+train-ticket,security.controller,SecurityControllerTest,testCheck,Long Statement
+train-ticket,security.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,security.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,security.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,security.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,security.config,SecurityConfig,configure,Long Statement
+train-ticket,rebook.service,RebookServiceImplTest,testRebook,Long Statement
+train-ticket,rebook.service,RebookServiceImplTest,testRebook,Long Statement
+train-ticket,rebook.service,RebookServiceImplTest,testRebook,Magic Number
+train-ticket,rebook.service,RebookServiceImplTest,testPayDifference,Long Statement
+train-ticket,rebook.service,RebookServiceImplTest,testPayDifference,Long Statement
+train-ticket,rebook.service,RebookServiceImplTest,testDipatchSeat,Long Statement
+train-ticket,rebook.service,RebookServiceImplTest,testDipatchSeat,Long Statement
+train-ticket,rebook.service,RebookServiceImplTest,testDipatchSeat,Magic Number
+train-ticket,rebook.service,RebookServiceImplTest,testDipatchSeat,Magic Number
+train-ticket,rebook.service,RebookServiceImplTest,testDipatchSeat,Magic Number
+train-ticket,rebook.service,RebookServiceImplTest,testDipatchSeat,Magic Number
+train-ticket,rebook.service,RebookServiceImpl,rebook,Complex Method
+train-ticket,rebook.service,RebookServiceImpl,rebook,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,rebook,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,rebook,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,rebook,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,rebook,Magic Number
+train-ticket,rebook.service,RebookServiceImpl,payDifference,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,payDifference,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,updateOrder,Complex Conditional
+train-ticket,rebook.service,RebookServiceImpl,updateOrder,Long Parameter List
+train-ticket,rebook.service,RebookServiceImpl,updateOrder,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,updateOrder,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,updateOrder,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,dipatchSeat,Long Parameter List
+train-ticket,rebook.service,RebookServiceImpl,dipatchSeat,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,checkTime,Complex Method
+train-ticket,rebook.service,RebookServiceImpl,checkTime,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,checkTime,Magic Number
+train-ticket,rebook.service,RebookServiceImpl,checkTime,Magic Number
+train-ticket,rebook.service,RebookServiceImpl,getTripAllDetailInformation,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,createOrder,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,updateOrder,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,deleteOrder,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,getOrderByRebookInfo,Long Identifier
+train-ticket,rebook.service,RebookServiceImpl,getOrderByRebookInfo,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,queryTrainTypeByName,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,getRouteByRouteId,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,payDifferentMoney,Long Identifier
+train-ticket,rebook.service,RebookServiceImpl,payDifferentMoney,Long Parameter List
+train-ticket,rebook.service,RebookServiceImpl,payDifferentMoney,Long Statement
+train-ticket,rebook.service,RebookServiceImpl,drawBackMoney,Long Statement
+train-ticket,rebook.controller,RebookControllerTest,testHome,Long Statement
+train-ticket,rebook.controller,RebookControllerTest,testPayDifference,Long Statement
+train-ticket,rebook.controller,RebookControllerTest,testRebook,Long Statement
+train-ticket,rebook.controller,RebookController,rebook,Long Statement
+train-ticket,rebook.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,rebook.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,rebook.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,rebook.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,rebook.config,SecurityConfig,configure,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImplTest,testPreserve,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImplTest,testPreserve,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImplTest,testPreserve,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImplTest,testPreserve,Magic Number
+train-ticket,preserveOther.service,PreserveOtherServiceImplTest,testDipatchSeat,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImplTest,testDipatchSeat,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImplTest,testDipatchSeat,Magic Number
+train-ticket,preserveOther.service,PreserveOtherServiceImplTest,testDipatchSeat,Magic Number
+train-ticket,preserveOther.service,PreserveOtherServiceImplTest,testDipatchSeat,Magic Number
+train-ticket,preserveOther.service,PreserveOtherServiceImplTest,testDipatchSeat,Magic Number
+train-ticket,preserveOther.service,PreserveOtherServiceImplTest,testSendEmail,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImplTest,testGetAccount,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,preserve,Complex Method
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,preserve,Long Method
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,preserve,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,preserve,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,preserve,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,preserve,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,preserve,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,preserve,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,preserve,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,preserve,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,preserve,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,preserve,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,preserve,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,preserve,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,preserve,Magic Number
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,dipatchSeat,Long Parameter List
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,dipatchSeat,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,getAccount,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,addAssuranceForOrder,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,queryForStationId,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,checkSecurity,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,getTripAllDetailInformation,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,getTripAllDetailInformation,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,getContactsById,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,createOrder,Long Identifier
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,createOrder,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,createFoodOrder,Long Identifier
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,createFoodOrder,Long Statement
+train-ticket,preserveOther.service,PreserveOtherServiceImpl,createConsign,Long Statement
+train-ticket,preserveOther.controller,PreserveOtherControllerTest,testHome,Long Statement
+train-ticket,preserveOther.controller,PreserveOtherControllerTest,testPreserve,Long Statement
+train-ticket,preserveOther.controller,PreserveOtherControllerTest,testPreserve,Long Statement
+train-ticket,preserveOther.controller,PreserveOtherController,preserve,Long Statement
+train-ticket,preserveOther.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,preserveOther.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,preserveOther.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,preserveOther.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,preserveOther.config,SecurityConfig,configure,Long Statement
+train-ticket,consign.service,ConsignServiceImplTest,testInsertConsignRecord,Long Statement
+train-ticket,consign.service,ConsignServiceImplTest,testInsertConsignRecord,Long Statement
+train-ticket,consign.service,ConsignServiceImplTest,testInsertConsignRecord,Long Statement
+train-ticket,consign.service,ConsignServiceImplTest,testInsertConsignRecord,Magic Number
+train-ticket,consign.service,ConsignServiceImplTest,testInsertConsignRecord,Magic Number
+train-ticket,consign.service,ConsignServiceImplTest,testUpdateConsignRecord1,Long Statement
+train-ticket,consign.service,ConsignServiceImplTest,testUpdateConsignRecord1,Long Statement
+train-ticket,consign.service,ConsignServiceImplTest,testUpdateConsignRecord1,Long Statement
+train-ticket,consign.service,ConsignServiceImplTest,testUpdateConsignRecord1,Magic Number
+train-ticket,consign.service,ConsignServiceImplTest,testUpdateConsignRecord1,Magic Number
+train-ticket,consign.service,ConsignServiceImplTest,testUpdateConsignRecord1,Magic Number
+train-ticket,consign.service,ConsignServiceImplTest,testUpdateConsignRecord2,Long Statement
+train-ticket,consign.service,ConsignServiceImplTest,testUpdateConsignRecord2,Long Statement
+train-ticket,consign.service,ConsignServiceImplTest,testUpdateConsignRecord2,Magic Number
+train-ticket,consign.service,ConsignServiceImpl,insertConsignRecord,Long Statement
+train-ticket,consign.service,ConsignServiceImpl,insertConsignRecord,Long Statement
+train-ticket,consign.service,ConsignServiceImpl,insertConsignRecord,Long Statement
+train-ticket,consign.service,ConsignServiceImpl,updateConsignRecord,Long Statement
+train-ticket,consign.controller,ConsignControllerTest,testHome,Long Statement
+train-ticket,consign.controller,ConsignControllerTest,testInsertConsign,Long Statement
+train-ticket,consign.controller,ConsignControllerTest,testInsertConsign,Long Statement
+train-ticket,consign.controller,ConsignControllerTest,testUpdateConsign,Long Statement
+train-ticket,consign.controller,ConsignControllerTest,testUpdateConsign,Long Statement
+train-ticket,consign.controller,ConsignControllerTest,testFindByAccountId,Long Statement
+train-ticket,consign.controller,ConsignControllerTest,testFindByOrderId,Long Statement
+train-ticket,consign.controller,ConsignControllerTest,testFindByConsignee,Long Statement
+train-ticket,consign.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,consign.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,consign.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,consign.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,consign.config,SecurityConfig,configure,Long Statement
+train-ticket,contacts.service,ContactsServiceImplTest,testDelete1,Long Statement
+train-ticket,contacts.service,ContactsServiceImplTest,testDelete2,Long Statement
+train-ticket,contacts.service,ContactsServiceImpl,createContacts,Long Statement
+train-ticket,contacts.service,ContactsServiceImpl,create,Long Statement
+train-ticket,contacts.service,ContactsServiceImpl,create,Long Statement
+train-ticket,contacts.service,ContactsServiceImpl,delete,Long Statement
+train-ticket,contacts.service,ContactsServiceImpl,modify,Long Statement
+train-ticket,contacts.controller,ContactsControllerTest,testHome,Long Statement
+train-ticket,contacts.controller,ContactsControllerTest,testGetAllContacts,Long Statement
+train-ticket,contacts.controller,ContactsControllerTest,testCreateNewContacts,Long Statement
+train-ticket,contacts.controller,ContactsControllerTest,testCreateNewContactsAdmin,Long Statement
+train-ticket,contacts.controller,ContactsControllerTest,testCreateNewContactsAdmin,Long Statement
+train-ticket,contacts.controller,ContactsControllerTest,testDeleteContacts,Long Statement
+train-ticket,contacts.controller,ContactsControllerTest,testDeleteContacts,Long Statement
+train-ticket,contacts.controller,ContactsControllerTest,testModifyContacts,Long Statement
+train-ticket,contacts.controller,ContactsControllerTest,testFindContactsByAccountId,Long Statement
+train-ticket,contacts.controller,ContactsControllerTest,testFindContactsByAccountId,Long Statement
+train-ticket,contacts.controller,ContactsControllerTest,testGetContactsByContactsId,Long Statement
+train-ticket,contacts.controller,ContactsControllerTest,testGetContactsByContactsId,Long Statement
+train-ticket,contacts.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,contacts.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,contacts.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,contacts.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,contacts.config,SecurityConfig,configure,Long Statement
+train-ticket,contacts.entity,Contacts,equals,Long Statement
+train-ticket,contacts.entity,Contacts,hashCode,Magic Number
+train-ticket,contacts.entity,Contacts,hashCode,Magic Number
+train-ticket,train.service,TrainServiceImpl,update,Long Statement
+train-ticket,train.controller,TrainControllerTest,testHome,Long Statement
+train-ticket,train.controller,TrainControllerTest,testCreate1,Long Statement
+train-ticket,train.controller,TrainControllerTest,testCreate2,Long Statement
+train-ticket,train.controller,TrainControllerTest,testRetrieve1,Long Statement
+train-ticket,train.controller,TrainControllerTest,testRetrieve1,Long Statement
+train-ticket,train.controller,TrainControllerTest,testRetrieve2,Long Statement
+train-ticket,train.controller,TrainControllerTest,testUpdate1,Long Statement
+train-ticket,train.controller,TrainControllerTest,testUpdate2,Long Statement
+train-ticket,train.controller,TrainControllerTest,testUpdate2,Long Statement
+train-ticket,train.controller,TrainControllerTest,testDelete1,Long Statement
+train-ticket,train.controller,TrainControllerTest,testDelete2,Long Statement
+train-ticket,train.controller,TrainControllerTest,testDelete2,Long Statement
+train-ticket,train.controller,TrainControllerTest,testQuery1,Long Statement
+train-ticket,train.controller,TrainControllerTest,testQuery2,Long Statement
+train-ticket,train.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,train.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,train.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,train.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,train.config,SecurityConfig,configure,Long Statement
+train-ticket,train.init,InitData,run,Magic Number
+train-ticket,train.init,InitData,run,Magic Number
+train-ticket,train.init,InitData,run,Magic Number
+train-ticket,train.init,InitData,run,Magic Number
+train-ticket,train.init,InitData,run,Magic Number
+train-ticket,train.init,InitData,run,Magic Number
+train-ticket,preserve.service,PreserveServiceImplTest,testPreserve,Long Statement
+train-ticket,preserve.service,PreserveServiceImplTest,testPreserve,Long Statement
+train-ticket,preserve.service,PreserveServiceImplTest,testPreserve,Long Statement
+train-ticket,preserve.service,PreserveServiceImplTest,testPreserve,Magic Number
+train-ticket,preserve.service,PreserveServiceImplTest,testDipatchSeat,Long Statement
+train-ticket,preserve.service,PreserveServiceImplTest,testDipatchSeat,Long Statement
+train-ticket,preserve.service,PreserveServiceImplTest,testDipatchSeat,Magic Number
+train-ticket,preserve.service,PreserveServiceImplTest,testDipatchSeat,Magic Number
+train-ticket,preserve.service,PreserveServiceImplTest,testDipatchSeat,Magic Number
+train-ticket,preserve.service,PreserveServiceImplTest,testDipatchSeat,Magic Number
+train-ticket,preserve.service,PreserveServiceImplTest,testSendEmail,Long Statement
+train-ticket,preserve.service,PreserveServiceImplTest,testGetAccount,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,preserve,Complex Method
+train-ticket,preserve.service,PreserveServiceImpl,preserve,Long Method
+train-ticket,preserve.service,PreserveServiceImpl,preserve,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,preserve,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,preserve,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,preserve,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,preserve,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,preserve,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,preserve,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,preserve,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,preserve,Magic Number
+train-ticket,preserve.service,PreserveServiceImpl,dipatchSeat,Long Parameter List
+train-ticket,preserve.service,PreserveServiceImpl,dipatchSeat,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,getAccount,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,addAssuranceForOrder,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,queryForStationId,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,checkSecurity,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,getTripAllDetailInformation,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,getTripAllDetailInformation,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,getContactsById,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,createOrder,Long Identifier
+train-ticket,preserve.service,PreserveServiceImpl,createOrder,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,createFoodOrder,Long Identifier
+train-ticket,preserve.service,PreserveServiceImpl,createFoodOrder,Long Statement
+train-ticket,preserve.service,PreserveServiceImpl,createConsign,Long Statement
+train-ticket,preserve.controller,PreserveControllerTest,testHome,Long Statement
+train-ticket,preserve.controller,PreserveControllerTest,testPreserve,Long Statement
+train-ticket,preserve.controller,PreserveControllerTest,testPreserve,Long Statement
+train-ticket,preserve.controller,PreserveController,preserve,Long Statement
+train-ticket,preserve.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,preserve.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,preserve.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,preserve.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,preserve.config,SecurityConfig,configure,Long Statement
+train-ticket,price.service,PriceServiceImplTest,testCreateNewPriceConfig2,Magic Number
+train-ticket,price.service,PriceServiceImplTest,testFindByRouteIdAndTrainType2,Long Statement
+train-ticket,price.service,PriceServiceImpl,createNewPriceConfig,Magic Number
+train-ticket,price.service,PriceServiceImpl,findByRouteIdAndTrainType,Long Statement
+train-ticket,price.service,PriceServiceImpl,findByRouteIdsAndTrainTypes,Long Statement
+train-ticket,price.service,PriceServiceImpl,deletePriceConfig,Long Statement
+train-ticket,price.service,PriceServiceImpl,updatePriceConfig,Long Statement
+train-ticket,price.controller,PriceControllerTest,testHome,Long Statement
+train-ticket,price.controller,PriceControllerTest,testQuery,Long Statement
+train-ticket,price.controller,PriceControllerTest,testQuery,Long Statement
+train-ticket,price.controller,PriceControllerTest,testQueryAll,Long Statement
+train-ticket,price.controller,PriceControllerTest,testCreate,Long Statement
+train-ticket,price.controller,PriceControllerTest,testCreate,Long Statement
+train-ticket,price.controller,PriceControllerTest,testDelete,Long Statement
+train-ticket,price.controller,PriceControllerTest,testUpdate,Long Statement
+train-ticket,price.controller,PriceControllerTest,testUpdate,Long Statement
+train-ticket,price.controller,PriceController,create,Long Statement
+train-ticket,price.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,price.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,price.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,price.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,price.config,SecurityConfig,configure,Long Statement
+train-ticket,price.init,InitData,run,Magic Number
+train-ticket,price.init,InitData,run,Magic Number
+train-ticket,price.init,InitData,run,Magic Number
+train-ticket,price.init,InitData,run,Magic Number
+train-ticket,price.init,InitData,run,Magic Number
+train-ticket,price.init,InitData,run,Magic Number
+train-ticket,price.init,InitData,run,Magic Number
+train-ticket,price.init,InitData,run,Magic Number
+train-ticket,price.init,InitData,run,Magic Number
+train-ticket,price.init,InitData,run,Magic Number
+train-ticket,foodsearch.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,foodsearch.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,foodsearch.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,foodsearch.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,foodsearch.config,SecurityConfig,configure,Long Statement
+train-ticket,foodsearch.service,FoodServiceImpl,createFoodOrdersInBatch,Magic Number
+train-ticket,foodsearch.service,FoodServiceImpl,createFoodOrder,Long Statement
+train-ticket,foodsearch.service,FoodServiceImpl,createFoodOrder,Magic Number
+train-ticket,foodsearch.service,FoodServiceImpl,updateFoodOrder,Long Statement
+train-ticket,foodsearch.service,FoodServiceImpl,getAllFood,Complex Method
+train-ticket,foodsearch.service,FoodServiceImpl,getAllFood,Long Identifier
+train-ticket,foodsearch.service,FoodServiceImpl,getAllFood,Long Parameter List
+train-ticket,foodsearch.service,FoodServiceImpl,getAllFood,Long Statement
+train-ticket,foodsearch.service,FoodServiceImpl,getAllFood,Long Statement
+train-ticket,foodsearch.service,FoodServiceImpl,getAllFood,Long Statement
+train-ticket,foodsearch.service,FoodServiceImpl,getAllFood,Long Statement
+train-ticket,foodsearch.service,FoodServiceImpl,getAllFood,Long Statement
+train-ticket,foodsearch.service,FoodServiceImpl,getAllFood,Long Statement
+train-ticket,foodsearch.service,FoodServiceImpl,getAllFood,Long Statement
+train-ticket,foodsearch.service,FoodServiceImpl,getAllFood,Long Statement
+train-ticket,foodsearch.service,FoodServiceImpl,getAllFood,Long Statement
+train-ticket,foodsearch.service,FoodServiceImpl,getAllFood,Magic Number
+train-ticket,foodsearch.service,FoodService,getAllFood,Long Parameter List
+train-ticket,foodsearch.controller,FoodController,getAllFood,Long Parameter List
+train-ticket,travel.service,TravelServiceImplTest,testGetRouteByTripId2,Long Statement
+train-ticket,travel.service,TravelServiceImplTest,testGetTrainTypeByTripId,Long Statement
+train-ticket,travel.service,TravelServiceImplTest,testQuery,Long Statement
+train-ticket,travel.service,TravelServiceImplTest,testQuery,Long Statement
+train-ticket,travel.service,TravelServiceImplTest,testGetTripAllDetailInfo,Long Statement
+train-ticket,travel.service,TravelServiceImplTest,testGetTripAllDetailInfo,Long Statement
+train-ticket,travel.service,TravelServiceImplTest,testGetTripAllDetailInfo,Magic Number
+train-ticket,travel.service,TravelServiceImplTest,testAdminQueryAll1,Long Statement
+train-ticket,travel.service,TravelServiceImplTest,testAdminQueryAll1,Long Statement
+train-ticket,travel.service,TravelServiceImpl,create,Long Statement
+train-ticket,travel.service,TravelServiceImpl,getRouteByTripId,Magic Number
+train-ticket,travel.service,TravelServiceImpl,getTrainTypeByTripId,Long Statement
+train-ticket,travel.service,TravelServiceImpl,getTrainTypeByTripId,Long Statement
+train-ticket,travel.service,TravelServiceImpl,query,Long Statement
+train-ticket,travel.service,TravelServiceImpl,MyCallable,Long Parameter List
+train-ticket,travel.service,TravelServiceImpl,call,Long Statement
+train-ticket,travel.service,TravelServiceImpl,call,Long Statement
+train-ticket,travel.service,TravelServiceImpl,call,Long Statement
+train-ticket,travel.service,TravelServiceImpl,getTripAllDetailInfo,Long Statement
+train-ticket,travel.service,TravelServiceImpl,getTripAllDetailInfo,Long Statement
+train-ticket,travel.service,TravelServiceImpl,getTicketsByBatch,Long Parameter List
+train-ticket,travel.service,TravelServiceImpl,getTicketsByBatch,Long Statement
+train-ticket,travel.service,TravelServiceImpl,getTickets,Long Parameter List
+train-ticket,travel.service,TravelServiceImpl,getTickets,Long Statement
+train-ticket,travel.service,TravelServiceImpl,setResponse,Long Parameter List
+train-ticket,travel.service,TravelServiceImpl,setResponse,Long Statement
+train-ticket,travel.service,TravelServiceImpl,setResponse,Long Statement
+train-ticket,travel.service,TravelServiceImpl,setResponse,Long Statement
+train-ticket,travel.service,TravelServiceImpl,setResponse,Long Statement
+train-ticket,travel.service,TravelServiceImpl,setResponse,Magic Number
+train-ticket,travel.service,TravelServiceImpl,setResponse,Magic Number
+train-ticket,travel.service,TravelServiceImpl,setResponse,Magic Number
+train-ticket,travel.service,TravelServiceImpl,setResponse,Magic Number
+train-ticket,travel.service,TravelServiceImpl,afterToday,Long Statement
+train-ticket,travel.service,TravelServiceImpl,afterToday,Long Statement
+train-ticket,travel.service,TravelServiceImpl,getTrainTypeByName,Long Statement
+train-ticket,travel.service,TravelServiceImpl,getRouteByRouteId,Long Statement
+train-ticket,travel.service,TravelServiceImpl,getRestTicketNumber,Long Parameter List
+train-ticket,travel.service,TravelServiceImpl,getRestTicketNumber,Long Statement
+train-ticket,travel.service,MyCallable,MyCallable,Long Parameter List
+train-ticket,travel.service,MyCallable,call,Long Statement
+train-ticket,travel.service,MyCallable,call,Long Statement
+train-ticket,travel.service,MyCallable,call,Long Statement
+train-ticket,travel.controller,TravelControllerTest,testHome,Long Statement
+train-ticket,travel.controller,TravelControllerTest,testGetTrainTypeByTripId,Long Statement
+train-ticket,travel.controller,TravelControllerTest,testGetRouteByTripId,Long Statement
+train-ticket,travel.controller,TravelControllerTest,testGetTripsByRouteId,Long Statement
+train-ticket,travel.controller,TravelControllerTest,testCreateTrip,Long Statement
+train-ticket,travel.controller,TravelControllerTest,testRetrieve,Long Statement
+train-ticket,travel.controller,TravelControllerTest,testUpdateTrip,Long Statement
+train-ticket,travel.controller,TravelControllerTest,testDeleteTrip,Long Statement
+train-ticket,travel.controller,TravelControllerTest,testQueryInfo1,Long Statement
+train-ticket,travel.controller,TravelControllerTest,testQueryInfo2,Long Statement
+train-ticket,travel.controller,TravelControllerTest,testGetTripAllDetailInfo,Long Statement
+train-ticket,travel.controller,TravelControllerTest,testGetTripAllDetailInfo,Long Statement
+train-ticket,travel.controller,TravelControllerTest,testQueryAll,Long Statement
+train-ticket,travel.controller,TravelControllerTest,testAdminQueryAll,Long Statement
+train-ticket,travel.controller,TravelController,queryInfo,Complex Conditional
+train-ticket,travel.controller,TravelController,queryInfo,Long Statement
+train-ticket,travel.controller,TravelController,queryInfoInparallel,Complex Conditional
+train-ticket,travel.controller,TravelController,queryInfoInparallel,Long Statement
+train-ticket,travel.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,travel.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,travel.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,travel.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,travel.config,SecurityConfig,configure,Long Statement
+train-ticket,travel.entity,Trip,Trip,Long Parameter List
+train-ticket,inside_payment.service,InsidePaymentServiceImplTest,testPay,Long Statement
+train-ticket,inside_payment.service,InsidePaymentServiceImplTest,testPay,Long Statement
+train-ticket,inside_payment.service,InsidePaymentServiceImpl,pay,Complex Method
+train-ticket,inside_payment.service,InsidePaymentServiceImpl,pay,Long Identifier
+train-ticket,inside_payment.service,InsidePaymentServiceImpl,pay,Long Statement
+train-ticket,inside_payment.service,InsidePaymentServiceImpl,pay,Long Statement
+train-ticket,inside_payment.service,InsidePaymentServiceImpl,pay,Long Statement
+train-ticket,inside_payment.service,InsidePaymentServiceImpl,payDifference,Long Identifier
+train-ticket,inside_payment.service,InsidePaymentServiceImpl,payDifference,Long Statement
+train-ticket,inside_payment.service,InsidePaymentServiceImpl,setOrderStatus,Long Identifier
+train-ticket,inside_payment.service,InsidePaymentServiceImpl,setOrderStatus,Long Statement
+train-ticket,inside_payment.service,InsidePaymentServiceImpl,setOrderStatus,Long Statement
+train-ticket,inside_payment.service,InsidePaymentServiceImpl,initPayment,Long Statement
+train-ticket,inside_payment.controller,InsidePaymentControllerTest,testHome,Long Statement
+train-ticket,inside_payment.controller,InsidePaymentControllerTest,testPay,Long Statement
+train-ticket,inside_payment.controller,InsidePaymentControllerTest,testCreateAccount,Long Statement
+train-ticket,inside_payment.controller,InsidePaymentControllerTest,testAddMoney,Long Statement
+train-ticket,inside_payment.controller,InsidePaymentControllerTest,testAddMoney,Long Statement
+train-ticket,inside_payment.controller,InsidePaymentControllerTest,testQueryPayment,Long Statement
+train-ticket,inside_payment.controller,InsidePaymentControllerTest,testQueryAccount,Long Statement
+train-ticket,inside_payment.controller,InsidePaymentControllerTest,testDrawBack,Long Statement
+train-ticket,inside_payment.controller,InsidePaymentControllerTest,testDrawBack,Long Statement
+train-ticket,inside_payment.controller,InsidePaymentControllerTest,testPayDifference,Long Statement
+train-ticket,inside_payment.controller,InsidePaymentControllerTest,testQueryAddMoney,Long Statement
+train-ticket,inside_payment.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,inside_payment.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,inside_payment.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,inside_payment.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,inside_payment.config,SecurityConfig,configure,Long Statement
+train-ticket,inside_payment.async,AsyncTask,sendAsyncCallToPaymentService,Long Statement
+train-ticket,execute.service,ExecuteServiceImplTest,testTicketExecute1,Long Statement
+train-ticket,execute.service,ExecuteServiceImplTest,testTicketExecute1,Long Statement
+train-ticket,execute.service,ExecuteServiceImplTest,testTicketExecute1,Magic Number
+train-ticket,execute.service,ExecuteServiceImplTest,testTicketExecute1,Magic Number
+train-ticket,execute.service,ExecuteServiceImplTest,testTicketExecute2,Long Statement
+train-ticket,execute.service,ExecuteServiceImplTest,testTicketExecute2,Long Statement
+train-ticket,execute.service,ExecuteServiceImplTest,testTicketExecute2,Long Statement
+train-ticket,execute.service,ExecuteServiceImplTest,testTicketExecute2,Magic Number
+train-ticket,execute.service,ExecuteServiceImplTest,testTicketExecute2,Magic Number
+train-ticket,execute.service,ExecuteServiceImplTest,testTicketCollect1,Long Statement
+train-ticket,execute.service,ExecuteServiceImplTest,testTicketCollect1,Long Statement
+train-ticket,execute.service,ExecuteServiceImplTest,testTicketCollect1,Magic Number
+train-ticket,execute.service,ExecuteServiceImplTest,testTicketCollect2,Long Statement
+train-ticket,execute.service,ExecuteServiceImplTest,testTicketCollect2,Long Statement
+train-ticket,execute.service,ExecuteServiceImplTest,testTicketCollect2,Long Statement
+train-ticket,execute.service,ExecuteServiceImplTest,testTicketCollect2,Magic Number
+train-ticket,execute.controller,ExecuteControlllerTest,testHome,Long Statement
+train-ticket,execute.controller,ExecuteControlllerTest,testExecuteTicket,Long Statement
+train-ticket,execute.controller,ExecuteControlllerTest,testCollectTicket,Long Statement
+train-ticket,execute.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,execute.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,execute.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,execute.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,execute.config,SecurityConfig,configure,Long Statement
+train-ticket,execute.serivce,ExecuteServiceImpl,ticketExecute,Long Statement
+train-ticket,execute.serivce,ExecuteServiceImpl,ticketExecute,Long Statement
+train-ticket,execute.serivce,ExecuteServiceImpl,ticketExecute,Long Statement
+train-ticket,execute.serivce,ExecuteServiceImpl,ticketCollect,Long Statement
+train-ticket,execute.serivce,ExecuteServiceImpl,ticketCollect,Long Statement
+train-ticket,execute.serivce,ExecuteServiceImpl,ticketCollect,Long Statement
+train-ticket,execute.serivce,ExecuteServiceImpl,executeOrder,Long Statement
+train-ticket,execute.serivce,ExecuteServiceImpl,executeOrderOther,Long Statement
+train-ticket,execute.serivce,ExecuteServiceImpl,getOrderByIdFromOrder,Long Statement
+train-ticket,execute.serivce,ExecuteServiceImpl,getOrderByIdFromOrderOther,Long Statement
+train-ticket,seat.service,SeatServiceImplTest,testDistributeSeat1,Long Statement
+train-ticket,seat.service,SeatServiceImplTest,testDistributeSeat1,Magic Number
+train-ticket,seat.service,SeatServiceImplTest,testDistributeSeat2,Long Statement
+train-ticket,seat.service,SeatServiceImplTest,testDistributeSeat2,Magic Number
+train-ticket,seat.service,SeatServiceImplTest,testGetLeftTicketOfInterval,Long Statement
+train-ticket,seat.service,SeatServiceImplTest,testGetLeftTicketOfInterval,Magic Number
+train-ticket,seat.service,SeatServiceImplTest,testGetLeftTicketOfInterva2,Long Statement
+train-ticket,seat.service,SeatServiceImplTest,testGetLeftTicketOfInterva2,Magic Number
+train-ticket,seat.service,SeatServiceImpl,distributeSeat,Long Statement
+train-ticket,seat.service,SeatServiceImpl,distributeSeat,Long Statement
+train-ticket,seat.service,SeatServiceImpl,distributeSeat,Long Statement
+train-ticket,seat.service,SeatServiceImpl,getLeftTicketOfInterval,Long Statement
+train-ticket,seat.service,SeatServiceImpl,getLeftTicketOfInterval,Long Statement
+train-ticket,seat.service,SeatServiceImpl,getLeftTicketOfInterval,Long Statement
+train-ticket,seat.service,SeatServiceImpl,getLeftTicketOfInterval,Long Statement
+train-ticket,seat.service,SeatServiceImpl,getLeftTicketOfInterval,Long Statement
+train-ticket,seat.service,SeatServiceImpl,getDirectProportion,Long Statement
+train-ticket,seat.controller,SeatControllerTest,testHome,Long Statement
+train-ticket,seat.controller,SeatControllerTest,testCreate,Long Statement
+train-ticket,seat.controller,SeatControllerTest,testGetLeftTicketOfInterval,Long Statement
+train-ticket,seat.controller,SeatControllerTest,testGetLeftTicketOfInterval,Long Statement
+train-ticket,seat.controller,SeatController,create,Long Statement
+train-ticket,seat.controller,SeatController,getLeftTicketOfInterval,Long Statement
+train-ticket,seat.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,seat.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,seat.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,seat.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,seat.config,SecurityConfig,configure,Long Statement
+train-ticket,cancel.service,CancelServiceImplTest,testCancelOrder1,Long Statement
+train-ticket,cancel.service,CancelServiceImplTest,testCancelOrder1,Magic Number
+train-ticket,cancel.service,CancelServiceImplTest,testCancelOrder2,Long Statement
+train-ticket,cancel.service,CancelServiceImplTest,testCancelOrder2,Long Statement
+train-ticket,cancel.service,CancelServiceImplTest,testCancelOrder2,Magic Number
+train-ticket,cancel.service,CancelServiceImplTest,testSendEmail,Long Statement
+train-ticket,cancel.service,CancelServiceImplTest,testCalculateRefund1,Long Statement
+train-ticket,cancel.service,CancelServiceImplTest,testCalculateRefund1,Magic Number
+train-ticket,cancel.service,CancelServiceImplTest,testCalculateRefund2,Long Statement
+train-ticket,cancel.service,CancelServiceImplTest,testCalculateRefund2,Long Statement
+train-ticket,cancel.service,CancelServiceImplTest,testCalculateRefund2,Magic Number
+train-ticket,cancel.service,CancelServiceImplTest,testDrawbackMoney,Long Statement
+train-ticket,cancel.service,CancelServiceImplTest,testGetAccount,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,cancelOrder,Complex Conditional
+train-ticket,cancel.service,CancelServiceImpl,cancelOrder,Complex Conditional
+train-ticket,cancel.service,CancelServiceImpl,cancelOrder,Complex Method
+train-ticket,cancel.service,CancelServiceImpl,cancelOrder,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,cancelOrder,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,cancelOrder,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,cancelOrder,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,cancelOrder,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,cancelOrder,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,sendEmail,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,calculateRefund,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,calculateRefund,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,calculateRefund,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,calculateRefund,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,calculateRefund,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,calculateRefund,Magic Number
+train-ticket,cancel.service,CancelServiceImpl,cancelFromOrder,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,cancelFromOtherOrder,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,drawbackMoney,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,getAccount,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,getOrderByIdFromOrder,Long Statement
+train-ticket,cancel.service,CancelServiceImpl,getOrderByIdFromOrderOther,Long Statement
+train-ticket,cancel.controller,CancelControllerTest,testHome,Long Statement
+train-ticket,cancel.controller,CancelControllerTest,testCalculate,Long Statement
+train-ticket,cancel.controller,CancelControllerTest,testCancelTicket,Long Statement
+train-ticket,cancel.controller,CancelControllerTest,testCancelTicket,Long Statement
+train-ticket,cancel.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,cancel.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,cancel.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,cancel.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,cancel.config,SecurityConfig,configure,Long Statement
+train-ticket,food_delivery.service,FoodDeliveryServiceImpl,createFoodDeliveryOrder,Long Statement
+train-ticket,food_delivery.controller,FoodDeliveryControllerTest,testHome,Long Statement
+train-ticket,food_delivery.controller,FoodDeliveryControllerTest,testCreateFoodDeliveryOrder,Long Statement
+train-ticket,food_delivery.controller,FoodDeliveryControllerTest,testCreateFoodDeliveryOrder,Long Statement
+train-ticket,food_delivery.controller,FoodDeliveryControllerTest,testDeleteFoodDeliveryOrder,Long Statement
+train-ticket,food_delivery.controller,FoodDeliveryControllerTest,testDeleteFoodDeliveryOrder,Long Statement
+train-ticket,food_delivery.controller,FoodDeliveryControllerTest,testGetFoodDeliveryOrderById,Long Statement
+train-ticket,food_delivery.controller,FoodDeliveryControllerTest,testGetFoodDeliveryOrderById,Long Statement
+train-ticket,food_delivery.controller,FoodDeliveryControllerTest,testGetFoodDeliveryOrderByStoreId,Long Statement
+train-ticket,food_delivery.controller,FoodDeliveryControllerTest,testGetFoodDeliveryOrderByStoreId,Long Statement
+train-ticket,food_delivery.controller,FoodDeliveryControllerTest,testGetAllFoodDeliveryOrders,Long Statement
+train-ticket,food_delivery.controller,FoodDeliveryControllerTest,testUpdateTripId,Long Statement
+train-ticket,food_delivery.controller,FoodDeliveryControllerTest,testUpdateTripId,Long Statement
+train-ticket,food_delivery.controller,FoodDeliveryControllerTest,testUpdateSeatNo,Long Statement
+train-ticket,food_delivery.controller,FoodDeliveryControllerTest,testUpdateSeatNo,Long Statement
+train-ticket,food_delivery.controller,FoodDeliveryControllerTest,testUpdateDeliveryTime,Long Statement
+train-ticket,food_delivery.controller,FoodDeliveryControllerTest,testUpdateDeliveryTime,Long Statement
+train-ticket,food_delivery.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,food_delivery.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,food_delivery.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,food_delivery.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,food_delivery.config,SecurityConfig,configure,Long Statement
+train-ticket,food_delivery.init,InitData,run,Long Statement
+train-ticket,user.service,UserServiceImplTest,testSaveUser,Long Statement
+train-ticket,user.service,UserServiceImplTest,testDeleteUser1,Long Statement
+train-ticket,user.service,UserServiceImplTest,testDeleteUser1,Long Statement
+train-ticket,user.service,UserServiceImplTest,testUpdateUser1,Long Statement
+train-ticket,user.service,UserServiceImplTest,testDeleteUserAuth,Long Statement
+train-ticket,user.service,UserServiceImplTest,testDeleteUserAuth,Long Statement
+train-ticket,user.controller,UserControllerTest,testHome,Long Statement
+train-ticket,user.controller,UserControllerTest,testGetAllUser,Long Statement
+train-ticket,user.controller,UserControllerTest,testGetUserByUserName,Long Statement
+train-ticket,user.controller,UserControllerTest,testGetUserByUserId,Long Statement
+train-ticket,user.controller,UserControllerTest,testRegisterUser,Long Statement
+train-ticket,user.controller,UserControllerTest,testDeleteUserById,Long Statement
+train-ticket,user.controller,UserControllerTest,testDeleteUserById,Long Statement
+train-ticket,user.controller,UserControllerTest,testUpdateUser,Long Statement
+train-ticket,user.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,user.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,user.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,user.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,user.config,SecurityConfig,configure,Long Statement
+train-ticket,user.init,InitUser,run,Long Statement
+train-ticket,user.service.impl,UserServiceImpl,saveUser,Long Statement
+train-ticket,user.service.impl,UserServiceImpl,saveUser,Long Statement
+train-ticket,user.service.impl,UserServiceImpl,createDefaultAuthUser,Long Statement
+train-ticket,user.service.impl,UserServiceImpl,createDefaultAuthUser,Long Statement
+train-ticket,user.service.impl,UserServiceImpl,updateUser,Long Statement
+train-ticket,plan.service,RoutePlanServiceImplTest,testSearchCheapestResult,Long Statement
+train-ticket,plan.service,RoutePlanServiceImplTest,testSearchQuickestResult,Long Statement
+train-ticket,plan.service,RoutePlanServiceImplTest,testSearchMinStopStations,Long Statement
+train-ticket,plan.service,RoutePlanServiceImpl,searchCheapestResult,Magic Number
+train-ticket,plan.service,RoutePlanServiceImpl,searchQuickestResult,Magic Number
+train-ticket,plan.service,RoutePlanServiceImpl,searchMinStopStations,Complex Method
+train-ticket,plan.service,RoutePlanServiceImpl,searchMinStopStations,Long Statement
+train-ticket,plan.service,RoutePlanServiceImpl,searchMinStopStations,Long Statement
+train-ticket,plan.service,RoutePlanServiceImpl,searchMinStopStations,Long Statement
+train-ticket,plan.service,RoutePlanServiceImpl,searchMinStopStations,Long Statement
+train-ticket,plan.service,RoutePlanServiceImpl,searchMinStopStations,Long Statement
+train-ticket,plan.service,RoutePlanServiceImpl,searchMinStopStations,Long Statement
+train-ticket,plan.service,RoutePlanServiceImpl,searchMinStopStations,Magic Number
+train-ticket,plan.service,RoutePlanServiceImpl,getRouteByRouteId,Long Statement
+train-ticket,plan.service,RoutePlanServiceImpl,getTripFromHighSpeedTravelServive,Long Statement
+train-ticket,plan.service,RoutePlanServiceImpl,getTripFromHighSpeedTravelServive,Long Statement
+train-ticket,plan.service,RoutePlanServiceImpl,getTripFromNormalTrainTravelService,Long Statement
+train-ticket,plan.service,RoutePlanServiceImpl,getTripFromNormalTrainTravelService,Long Statement
+train-ticket,plan.service,RoutePlanServiceImpl,getStationList,Long Statement
+train-ticket,plan.controller,RoutePlanControllerTest,testHome,Long Statement
+train-ticket,plan.controller,RoutePlanControllerTest,testGetCheapestRoutes,Long Statement
+train-ticket,plan.controller,RoutePlanControllerTest,testGetCheapestRoutes,Long Statement
+train-ticket,plan.controller,RoutePlanControllerTest,testGetQuickestRoutes,Long Statement
+train-ticket,plan.controller,RoutePlanControllerTest,testGetQuickestRoutes,Long Statement
+train-ticket,plan.controller,RoutePlanControllerTest,testGetMinStopStations,Long Statement
+train-ticket,plan.controller,RoutePlanControllerTest,testGetMinStopStations,Long Statement
+train-ticket,plan.controller,RoutePlanController,getCheapestRoutes,Long Statement
+train-ticket,plan.controller,RoutePlanController,getQuickestRoutes,Long Statement
+train-ticket,plan.controller,RoutePlanController,getMinStopStations,Long Statement
+train-ticket,plan.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,plan.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,plan.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,plan.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,plan.config,SecurityConfig,configure,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testGetAllContacts,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testDeleteContact,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testModifyContact,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testAddContact,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testGetAllStations,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testAddStation,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testDeleteStation,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testModifyStation,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testGetAllTrains,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testAddTrain,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testDeleteTrain,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testModifyTrain,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testGetAllConfigs,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testAddConfig,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testDeleteConfig,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testModifyConfig,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testGetAllPrices,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testAddPrice,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testDeletePrice,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImplTest,testModifyPrice,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImpl,getAllContacts,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImpl,deleteContact,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImpl,modifyContact,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImpl,addContact,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImpl,deleteTrain,Long Statement
+train-ticket,adminbasic.service,AdminBasicInfoServiceImpl,deleteConfig,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testHome,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testGetAllContacts,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testDeleteContacts,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testDeleteContacts,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testModifyContacts,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testModifyContacts,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testAddContacts,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testAddContacts,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testGetAllStations,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testDeleteStation,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testDeleteStation,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testModifyStation,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testModifyStation,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testAddStation,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testAddStation,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testGetAllTrains,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testDeleteTrain,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testDeleteTrain,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testModifyTrain,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testModifyTrain,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testAddTrain,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testAddTrain,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testGetAllConfigs,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testDeleteConfig,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testDeleteConfig,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testModifyConfig,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testModifyConfig,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testAddConfig,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testAddConfig,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testGetAllPrices,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testDeletePrice,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testDeletePrice,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testModifyPrice,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testModifyPrice,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testAddPrice,Long Statement
+train-ticket,adminbasic.controller,AdminBasicInfoControllerTest,testAddPrice,Long Statement
+train-ticket,adminbasic.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,adminbasic.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,adminbasic.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,adminbasic.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,adminbasic.config,SecurityConfig,configure,Long Statement
+train-ticket,config.controller,ConfigControllerTest,testHome,Long Statement
+train-ticket,config.controller,ConfigControllerTest,testQueryAll,Long Statement
+train-ticket,config.controller,ConfigControllerTest,testCreateConfig,Long Statement
+train-ticket,config.controller,ConfigControllerTest,testUpdateConfig,Long Statement
+train-ticket,config.controller,ConfigControllerTest,testDeleteConfig,Long Statement
+train-ticket,config.controller,ConfigControllerTest,testRetrieve,Long Statement
+train-ticket,config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,config,SecurityConfig,configure,Long Statement
+train-ticket,auth.service,TokenServiceImplTest,testGetToken1,Long Statement
+train-ticket,auth.service,TokenServiceImplTest,testGetToken2,Long Statement
+train-ticket,auth.service,UserServiceImplTest,testDeleteByUserId,Long Statement
+train-ticket,auth.controller,UserControllerTest,testGetHello,Long Statement
+train-ticket,auth.controller,UserControllerTest,testGetToken,Long Statement
+train-ticket,auth.controller,UserControllerTest,testGetToken,Long Statement
+train-ticket,auth.controller,UserControllerTest,testGetAllUser,Long Statement
+train-ticket,auth.controller,UserControllerTest,testDeleteUserById,Long Statement
+train-ticket,auth.controller,UserControllerTest,testDeleteUserById,Long Statement
+train-ticket,auth.controller,AuthControllerTest,testGetHello,Long Statement
+train-ticket,auth.controller,AuthControllerTest,testCreateDefaultUser,Long Statement
+train-ticket,auth.config,WebSecurityConfig,corsConfigurer,Long Statement
+train-ticket,auth.config,WebSecurityConfig,corsConfigurer,Magic Number
+train-ticket,auth.config,WebSecurityConfig,addCorsMappings,Long Statement
+train-ticket,auth.config,WebSecurityConfig,addCorsMappings,Magic Number
+train-ticket,auth.config,WebSecurityConfig,configure,Long Statement
+train-ticket,auth.init,InitUser,run,Long Statement
+train-ticket,auth.init,InitUser,run,Long Statement
+train-ticket,auth.service.impl,UserServiceImpl,createDefaultAuthUser,Long Statement
+train-ticket,auth.service.impl,UserServiceImpl,checkUserCreateInfo,Long Statement
+train-ticket,auth.service.impl,UserServiceImpl,checkUserCreateInfo,Magic Number
+train-ticket,auth.service.impl,UserServiceImpl,checkUserCreateInfo,Magic Number
+train-ticket,auth.service.impl,TokenServiceImpl,getToken,Long Statement
+train-ticket,auth.service.impl,TokenServiceImpl,getToken,Long Statement
+train-ticket,auth.security,UserDetailsServiceImpl,loadUserByUsername,Long Statement
+train-ticket,auth.security.jwt,JWTProvider,createToken,Long Statement
+train-ticket,assurance.service,AssuranceServiceImplTest,testDeleteByOrderId1,Long Statement
+train-ticket,assurance.service,AssuranceServiceImplTest,testDeleteByOrderId2,Long Statement
+train-ticket,assurance.service,AssuranceServiceImplTest,testGetAllAssurances1,Magic Number
+train-ticket,assurance.service,AssuranceServiceImplTest,testGetAllAssuranceTypes,Magic Number
+train-ticket,assurance.service,AssuranceServiceImpl,create,Long Statement
+train-ticket,assurance.service,AssuranceServiceImpl,create,Long Statement
+train-ticket,assurance.service,AssuranceServiceImpl,deleteById,Long Statement
+train-ticket,assurance.service,AssuranceServiceImpl,modify,Long Statement
+train-ticket,assurance.service,AssuranceServiceImpl,modify,Long Statement
+train-ticket,assurance.service,AssuranceServiceImpl,modify,Long Statement
+train-ticket,assurance.service,AssuranceServiceImpl,getAllAssuranceTypes,Long Statement
+train-ticket,assurance.controller,AssuranceControllerTest,testHome,Long Statement
+train-ticket,assurance.controller,AssuranceControllerTest,testGetAllAssurances,Long Statement
+train-ticket,assurance.controller,AssuranceControllerTest,testGetAllAssuranceType,Long Statement
+train-ticket,assurance.controller,AssuranceControllerTest,testDeleteAssurance,Long Statement
+train-ticket,assurance.controller,AssuranceControllerTest,testDeleteAssuranceByOrderId,Long Statement
+train-ticket,assurance.controller,AssuranceControllerTest,testDeleteAssuranceByOrderId,Long Statement
+train-ticket,assurance.controller,AssuranceControllerTest,testModifyAssurance,Long Statement
+train-ticket,assurance.controller,AssuranceControllerTest,testModifyAssurance,Long Statement
+train-ticket,assurance.controller,AssuranceControllerTest,testCreateNewAssurance,Long Statement
+train-ticket,assurance.controller,AssuranceControllerTest,testCreateNewAssurance,Long Statement
+train-ticket,assurance.controller,AssuranceControllerTest,testGetAssuranceById,Long Statement
+train-ticket,assurance.controller,AssuranceControllerTest,testGetAssuranceById,Long Statement
+train-ticket,assurance.controller,AssuranceControllerTest,testFindAssuranceByOrderId,Long Statement
+train-ticket,assurance.controller,AssuranceControllerTest,testFindAssuranceByOrderId,Long Statement
+train-ticket,assurance.controller,AssuranceController,modifyAssurance,Long Statement
+train-ticket,assurance.controller,AssuranceController,createNewAssurance,Long Statement
+train-ticket,assurance.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,assurance.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,assurance.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,assurance.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,assurance.config,SecurityConfig,configure,Long Statement
+train-ticket,fdse.microservice.init,InitData,run,Magic Number
+train-ticket,fdse.microservice.init,InitData,run,Magic Number
+train-ticket,fdse.microservice.init,InitData,run,Magic Number
+train-ticket,fdse.microservice.init,InitData,run,Magic Number
+train-ticket,fdse.microservice.init,InitData,run,Magic Number
+train-ticket,fdse.microservice.init,InitData,run,Magic Number
+train-ticket,fdse.microservice.init,InitData,run,Magic Number
+train-ticket,fdse.microservice.init,InitData,run,Magic Number
+train-ticket,fdse.microservice.init,InitData,run,Magic Number
+train-ticket,fdse.microservice.init,InitData,run,Magic Number
+train-ticket,fdse.microservice.init,InitData,run,Magic Number
+train-ticket,fdse.microservice.init,InitData,run,Magic Number
+train-ticket,fdse.microservice.init,InitData,run,Magic Number
+train-ticket,waitorder.service.Impl,WaitListOrderServiceImpl,getAllWaitListOrders,Long Statement
+train-ticket,waitorder.service.Impl,WaitListOrderServiceImpl,saveNewOrder,Long Statement
+train-ticket,waitorder.service.Impl,WaitListOrderServiceImpl,saveNewOrder,Long Statement
+train-ticket,waitorder.service.Impl,WaitListOrderServiceImpl,WaitListOrderExist,Complex Conditional
+train-ticket,waitorder.service.Impl,WaitListOrderServiceImpl,WaitListOrderExist,Long Statement
+train-ticket,waitorder.config,SecurityConfig,corsConfigurer,Long Statement
+train-ticket,waitorder.config,SecurityConfig,corsConfigurer,Magic Number
+train-ticket,waitorder.config,SecurityConfig,addCorsMappings,Long Statement
+train-ticket,waitorder.config,SecurityConfig,addCorsMappings,Magic Number
+train-ticket,waitorder.config,SecurityConfig,configure,Long Statement
+train-ticket,waitorder.entity,WaitListOrder,hashCode,Magic Number
+train-ticket,waitorder.entity,WaitListOrder,hashCode,Magic Number
+train-ticket,waitorder.controller,WaitListOrderController,createNewOrder,Long Statement
+train-ticket,waitorder.utils,PollThread,PollThread,Long Parameter List
+train-ticket,waitorder.utils,PollThread,doPreserve,Long Statement

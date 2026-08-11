@@ -1,0 +1,13 @@
+project,versionId,versionIndex,versionDate,edgeId,edgeLabel,from,fromId,to,toId
+train-ticket,0eec831ba7488492ae52c7475eb1670826d5109f,0,2026-08-09T13:06:17,100145,affects,layeredCycle,100141,auth.service,4515
+train-ticket,0eec831ba7488492ae52c7475eb1670826d5109f,0,2026-08-09T13:06:17,100144,affects,layeredCycle,100141,auth.service.impl,4059
+train-ticket,0eec831ba7488492ae52c7475eb1670826d5109f,0,2026-08-09T13:06:17,100163,affects,layeredCycle,100159,org.myproject.ms.monitoring.instrument.web.client.THResp,7831
+train-ticket,0eec831ba7488492ae52c7475eb1670826d5109f,0,2026-08-09T13:06:17,100162,affects,layeredCycle,100159,org.myproject.ms.monitoring.instrument.web.client.TRTInter,7820
+train-ticket,0eec831ba7488492ae52c7475eb1670826d5109f,0,2026-08-09T13:06:17,100173,affects,layeredCycle,100170,org.myproject.ms.monitoring.instrument.async.ADAtcfg,5900
+train-ticket,0eec831ba7488492ae52c7475eb1670826d5109f,0,2026-08-09T13:06:17,100174,affects,layeredCycle,100170,org.myproject.ms.monitoring.instrument.async.ACAtcfg,5893
+train-ticket,0eec831ba7488492ae52c7475eb1670826d5109f,0,2026-08-09T13:06:17,37363,affects,hubLikeDep,37360,org.myproject.ms.monitoring.instrument.async.SCTRun,4708
+train-ticket,0eec831ba7488492ae52c7475eb1670826d5109f,0,2026-08-09T13:06:17,37381,affects,hubLikeDep,37378,org.myproject.ms.monitoring.instrument.async.SCTCall,3013
+train-ticket,0eec831ba7488492ae52c7475eb1670826d5109f,0,2026-08-09T13:06:17,37399,affects,unstableDep,37396,waitorder,8282
+train-ticket,0eec831ba7488492ae52c7475eb1670826d5109f,0,2026-08-09T13:06:17,37409,affects,unstableDep,37406,auth.service,4515
+train-ticket,0eec831ba7488492ae52c7475eb1670826d5109f,0,2026-08-09T13:06:17,37419,affects,unstableDep,37416,user,7004
+train-ticket,0eec831ba7488492ae52c7475eb1670826d5109f,0,2026-08-09T13:06:17,37429,affects,unstableDep,37426,auth,5183

@@ -1,0 +1,13 @@
+set,smell,service
+FP,cyclic dependency,ts-auth
+FP,cyclic dependency,ts-common
+FP,cyclic dependency,ts-user
+FP,cyclic dependency,ts-wait-order
+FN,hub-like services,ts-basic
+FN,hub-like services,ts-gateway
+FN,hub-like services,ts-preserve
+FN,hub-like services,ts-preserve-other
+FN,hub-like services,ts-rebook
+FN,hub-like services,ts-seat
+FN,hub-like services,ts-travel
+FN,hub-like services,ts-travel2

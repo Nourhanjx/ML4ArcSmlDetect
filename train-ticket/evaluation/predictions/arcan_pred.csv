@@ -1,0 +1,5 @@
+ArchitecturalSmell,AffectedModule_Service
+Cyclic Dependency,ts-auth-service
+Cyclic Dependency,ts-common
+Cyclic Dependency,ts-user-service
+Cyclic Dependency,ts-wait-order-service

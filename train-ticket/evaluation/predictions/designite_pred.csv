@@ -1,0 +1,21 @@
+ArchitecturalSmell,AffectedModule_Service
+Broken Modularization,ts-admin-basic-info-service
+Broken Modularization,ts-admin-user-service
+Broken Modularization,ts-common
+Broken Modularization,ts-consign-service
+Broken Modularization,ts-food-delivery-service
+Broken Modularization,ts-route-service
+Broken Modularization,ts-user-service
+Insufficient Modularization,ts-admin-basic-info-service
+Insufficient Modularization,ts-order-other-service
+Insufficient Modularization,ts-order-service
+Unnecessary Abstraction,ts-admin-basic-info-service
+Unnecessary Abstraction,ts-assurance-service
+Unnecessary Abstraction,ts-auth-service
+Unnecessary Abstraction,ts-common
+Unnecessary Abstraction,ts-food-delivery-service
+Unnecessary Abstraction,ts-notification-service
+Unnecessary Abstraction,ts-payment-service
+Unnecessary Abstraction,ts-route-service
+Unnecessary Abstraction,ts-travel2-service
+Unnecessary Abstraction,ts-user-service
