@@ -1,0 +1,14 @@
+set,smell,service
+TP,cyclic dependency,order
+TP,cyclic dependency,payment
+TP,cyclic dependency,product
+TP,greedy service,notification
+TP,greedy service,order
+TP,greedy service,payment
+FP,broken modularization,product
+FP,cyclic dependency,customer
+FP,esb usage,api-gateway
+FP,greedy service,customer
+FP,greedy service,product
+FP,insufficient modularization,product
+FP,unversioned api,api-gateway

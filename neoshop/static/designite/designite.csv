@@ -1,0 +1,12 @@
+ArchitecturalSmell,AffectedModule_Service
+Broken Modularization,customer-service
+Broken Modularization,notification-service
+Broken Modularization,order-service
+Broken Modularization,payment-service
+Broken Modularization,product-service
+Unnecessary Abstraction,customer-service
+Unnecessary Abstraction,gateway-service
+Unnecessary Abstraction,notification-service
+Unnecessary Abstraction,order-service
+Unnecessary Abstraction,payment-service
+Unnecessary Abstraction,product-service

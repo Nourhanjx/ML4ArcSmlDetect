@@ -1,0 +1,18 @@
+ArchitecturalSmell,AffectedModule_Service
+Insufficient Modularization,spring-petclinic-customers
+Insufficient Modularization,spring-petclinic-vets
+Insufficient Modularization,spring-petclinic-visits
+Greedy Service,spring-petclinic-customers
+Greedy Service,spring-petclinic-vets
+Greedy Service,spring-petclinic-visits
+Hub-like Services,spring-petclinic-visits
+Service Intimacy,spring-petclinic-visits
+Shared Persistency,spring-petclinic-visits
+Unnecessary Abstraction,spring-petclinic-customers
+Unversioned API,spring-petclinic-customers
+ESB Usage,spring-petclinic-api-gateway
+ESB Usage,spring-petclinic-visits
+Broken Modularization,spring-petclinic-customers
+Broken Modularization,spring-petclinic-vets
+Broken Modularization,spring-petclinic-visits
+Cyclic Dependency,spring-petclinic-visits

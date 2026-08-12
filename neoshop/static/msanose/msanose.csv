@@ -1,0 +1,22 @@
+ArchitecturalSmell,AffectedModule_Service
+Greedy Service,config-server
+Greedy Service,customer-service
+Greedy Service,discovery-service
+Greedy Service,gateway-service
+Greedy Service,notification-service
+Greedy Service,order-service
+Greedy Service,payment-service
+Greedy Service,product-service
+Shared Persistency,customer-service
+Shared Persistency,notification-service
+Shared Persistency,order-service
+Shared Persistency,payment-service
+Shared Persistency,product-service
+Unversioned API,config-server
+Unversioned API,customer-service
+Unversioned API,discovery-service
+Unversioned API,gateway-service
+Unversioned API,notification-service
+Unversioned API,order-service
+Unversioned API,payment-service
+Unversioned API,product-service

@@ -1,0 +1,7 @@
+Cyclic Dependency
+ESB Usage
+Greedy Service
+No API Gateway
+Service Intimacy
+Shared Persistency
+Unversioned API

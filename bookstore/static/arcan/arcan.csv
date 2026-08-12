@@ -1,0 +1,7 @@
+ArchitecturalSmell,AffectedModule_Service
+Cyclic Dependency,bookstore-catalog-service
+Cyclic Dependency,bookstore-account-service
+Cyclic Dependency,bookstore-order-service
+Hub-like Services,bookstore-order-service
+Hub-like Services,bookstore-catalog-service
+Hub-like Services,bookstore-account-service

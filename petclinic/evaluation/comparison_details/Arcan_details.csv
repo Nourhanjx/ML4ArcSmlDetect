@@ -1,0 +1,4 @@
+set,smell,service
+FP,cyclic dependency,spring-petclinic-customers
+FN,cyclic dependency,spring-petclinic-visits
+FN,hub-like services,spring-petclinic-visits

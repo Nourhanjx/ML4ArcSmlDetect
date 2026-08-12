@@ -1,0 +1,16 @@
+set,smell,service
+TP,unnecessary abstraction,spring-petclinic-customers
+FP,unnecessary abstraction,spring-petclinic-api-gateway
+FP,unnecessary abstraction,spring-petclinic-config-server
+FP,unnecessary abstraction,spring-petclinic-discovery-server
+FP,unnecessary abstraction,spring-petclinic-genai
+FP,unnecessary abstraction,spring-petclinic-vets
+FP,unnecessary abstraction,spring-petclinic-visits
+FN,broken modularization,spring-petclinic-customers
+FN,broken modularization,spring-petclinic-vets
+FN,broken modularization,spring-petclinic-visits
+FN,cyclic dependency,spring-petclinic-visits
+FN,hub-like services,spring-petclinic-visits
+FN,insufficient modularization,spring-petclinic-customers
+FN,insufficient modularization,spring-petclinic-vets
+FN,insufficient modularization,spring-petclinic-visits

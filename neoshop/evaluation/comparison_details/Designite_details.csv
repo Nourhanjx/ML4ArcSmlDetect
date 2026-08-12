@@ -1,0 +1,15 @@
+set,smell,service
+FP,broken modularization,customer
+FP,broken modularization,notification
+FP,broken modularization,order
+FP,broken modularization,payment
+FP,broken modularization,product
+FP,unnecessary abstraction,customer
+FP,unnecessary abstraction,gateway
+FP,unnecessary abstraction,notification
+FP,unnecessary abstraction,order
+FP,unnecessary abstraction,payment
+FP,unnecessary abstraction,product
+FN,cyclic dependency,order
+FN,cyclic dependency,payment
+FN,cyclic dependency,product

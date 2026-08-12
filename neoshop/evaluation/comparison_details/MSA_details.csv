@@ -1,0 +1,25 @@
+set,smell,service
+TP,greedy service,notification
+TP,greedy service,order
+TP,greedy service,payment
+FP,greedy service,config-server
+FP,greedy service,customer
+FP,greedy service,discovery
+FP,greedy service,gateway
+FP,greedy service,product
+FP,shared persistency,customer
+FP,shared persistency,notification
+FP,shared persistency,order
+FP,shared persistency,payment
+FP,shared persistency,product
+FP,unversioned api,config-server
+FP,unversioned api,customer
+FP,unversioned api,discovery
+FP,unversioned api,gateway
+FP,unversioned api,notification
+FP,unversioned api,order
+FP,unversioned api,payment
+FP,unversioned api,product
+FN,cyclic dependency,order
+FN,cyclic dependency,payment
+FN,cyclic dependency,product
