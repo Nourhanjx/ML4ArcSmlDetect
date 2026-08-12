@@ -1,0 +1,4 @@
+ArchitecturalSmell,AffectedModule_Service
+Cyclic Dependency,order-service
+Cyclic Dependency,payment-service
+Cyclic Dependency,product-service

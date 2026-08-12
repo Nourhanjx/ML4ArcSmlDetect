@@ -1,0 +1,13 @@
+set,smell,service
+TP,greedy service,spring-petclinic-customers
+TP,greedy service,spring-petclinic-vets
+TP,greedy service,spring-petclinic-visits
+FP,greedy service,spring-petclinic-admin-server
+FP,greedy service,spring-petclinic-api-gateway
+FP,greedy service,spring-petclinic-config-server
+FP,greedy service,spring-petclinic-discovery-server
+FP,greedy service,spring-petclinic-genai
+FN,cyclic dependency,spring-petclinic-visits
+FN,service intimacy,spring-petclinic-visits
+FN,shared persistency,spring-petclinic-visits
+FN,unversioned api,spring-petclinic-customers

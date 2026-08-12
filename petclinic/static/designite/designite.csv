@@ -1,0 +1,9 @@
+
+ArchitecturalSmell,AffectedModule_Service
+Unnecessary Abstraction,config-server
+Unnecessary Abstraction,discovery-server
+Unnecessary Abstraction,customers-service
+Unnecessary Abstraction,vets-service
+Unnecessary Abstraction,visits-service
+Unnecessary Abstraction,genai-service
+Unnecessary Abstraction,api-gateway

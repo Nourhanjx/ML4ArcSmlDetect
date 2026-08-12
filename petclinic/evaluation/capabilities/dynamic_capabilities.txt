@@ -1,0 +1,12 @@
+Unstable Dependency
+Unversioned API
+Insufficient Modularization
+Unnecessary Abstraction
+Greedy Service
+Shared Persistency
+Hub-like Services
+No API Gateway
+Broken Modularization
+Cyclic Dependency
+ESB Usage
+Service Intimacy

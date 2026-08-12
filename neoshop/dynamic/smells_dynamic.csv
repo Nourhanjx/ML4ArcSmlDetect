@@ -1,0 +1,14 @@
+ArchitecturalSmell,AffectedModule_Service
+Insufficient Modularization,product
+Greedy Service,customer
+Greedy Service,notification
+Greedy Service,order
+Greedy Service,payment
+Greedy Service,product
+Unversioned API,api-gateway
+ESB Usage,api-gateway
+Broken Modularization,product
+Cyclic Dependency,customer
+Cyclic Dependency,order
+Cyclic Dependency,payment
+Cyclic Dependency,product

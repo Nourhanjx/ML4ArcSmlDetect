@@ -1,0 +1,2 @@
+ArchitecturalSmell,AffectedModule_Service
+Cyclic Dependency,customers-service

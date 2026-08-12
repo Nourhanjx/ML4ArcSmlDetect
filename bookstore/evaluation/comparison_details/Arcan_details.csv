@@ -1,0 +1,7 @@
+set,smell,service
+TP,cyclic dependency,bookstore-order
+FP,cyclic dependency,bookstore-account
+FP,cyclic dependency,bookstore-catalog
+FP,hub-like services,bookstore-account
+FP,hub-like services,bookstore-catalog
+FP,hub-like services,bookstore-order
