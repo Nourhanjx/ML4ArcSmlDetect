@@ -2,10 +2,13 @@
 
 **TraceLens: An Approach for Detecting Architectural Smells in Microservices at Runtime Using Machine Learning**
 
-Master's thesis repository. TraceLens is a trace-driven framework that reuses distributed
+Master's thesis data repository. TraceLens is a trace-driven framework that reuses distributed
 tracing telemetry (Zipkin) to reconstruct runtime service-dependency graphs, extract
 interpretable runtime features, and detect behaviour-driven architectural smells in
-microservice systems using a hybrid of lightweight ML models and deterministic rules.
+microservice systems using a hybrid of ML models and deterministic rules.
+
+This repository holds the paper source and the underlying data (traces, ground truth, and
+static/dynamic detection results) — it does not include the detector implementation.
 
 ## Abstract
 
@@ -30,20 +33,19 @@ microservices architect.
 ## Repository structure
 
 ```
-paper/          LaTeX source of the thesis/paper (TraceLens)
-src/            TraceLens pipeline implementation
-  tracing/         trace collection & normalization (Zipkin spans -> dependency graph)
-  features/        runtime feature extraction (topology, latency, entropy, DB, errors, roles, async)
-  detection/        hybrid ML + rule-based smell detectors
-  evaluation/       precision/recall/F1 scoring, micro-averaging, baseline comparison
-notebooks/       exploratory analysis and result visualization notebooks
-data/
-  ground_truth/    validated (smell, service) ground-truth datasets per benchmark system
-results/         detection outputs, CSVs, and figures per benchmark system
-  bookstore/
-  neoshop/
-  petclinic/
+paper/                LaTeX source of the thesis/paper (TraceLens)
+
+<system>/              one folder per benchmark system: bookstore/, petclinic/, neoshop/, train-ticket/
+  traces/                 raw Zipkin trace export for the system
+  ground-truth/           validated (smell, service) ground-truth dataset, plus raw per-smell CSVs where available
+  static/                 static baseline tool outputs (arcan/, designite/, msanose/)
+  dynamic/                TraceLens dynamic-detector predictions (smells_dynamic.csv) and supporting artifacts
+  evaluation/              precision/recall/F1 comparison against baselines, per-smell breakdowns, capability scopes
 ```
+
+Note: Bookstore, PetClinic, and NeoShop are the three systems reported in the paper.
+Train Ticket is an additional benchmark system with data collected the same way, not yet
+incorporated into the paper's reported results.
 
 ## Benchmark systems
 
@@ -52,6 +54,7 @@ results/         detection outputs, CSVs, and figures per benchmark system
 | Bookstore App | 14 | ~11,000 | 63 (15 types) |
 | NeoShop App | 8 | 9,198 | 6 (2 types) |
 | Spring PetClinic (microservices) | 7 | ~7,000 | 15 (9 types) |
+| Train Ticket | 39 | — | 140 (7 types) |
 
 ## Detected architectural smells
 
@@ -66,8 +69,3 @@ Modularization**, **Unnecessary Abstraction**, **Service Intimacy**, **ESB Usage
 - **RQ2** — Sensitivity to trace completeness, workload diversity, and tag richness
 - **RQ3** — Contribution of runtime evidence categories to detections and misclassifications
 - **RQ4** — Reliability of the ground-truth dataset (independent expert review)
-
-## Status
-
-Repository scaffolding in progress — code, notebooks, and result artifacts are being added
-incrementally.

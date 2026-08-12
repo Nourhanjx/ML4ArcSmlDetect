@@ -1,0 +1,907 @@
+%% Journal of Systems and Software — cas-sc (single-column) template
+%% Converted from elsarticle to the Elsevier CAS updated workflow class.
+%%
+%% cls / bst files required:
+%%   cas-sc.cls, cas-common.sty, cas-model2-names.bst
+%%   (available from CTAN: https://ctan.org/pkg/els-cas-templates)
+%%
+\documentclass[a4paper,fleqn]{cas-sc}
+
+%% ---------- natbib (author-year, JSS house style) ----------
+\usepackage[authoryear,longnamesfirst]{natbib}
+
+%% ---------- packages ----------
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage{placeins}
+\usepackage{tikz}
+\usepackage{rotating}
+% \usepackage{lineno}      % uncomment for peer review if reviewers need line numbers
+\usetikzlibrary{shapes.symbols, arrows.meta, positioning}
+
+%% ---------- column helpers ----------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+%% ---------- TikZ styles ----------
+\tikzset{
+  box/.style={
+    rectangle,
+    rounded corners=3pt,
+    draw,
+    minimum width=2.2cm,
+    minimum height=1.0cm,
+    inner sep=3pt,
+    font=\footnotesize
+  },
+  doc/.style={
+    rectangle,
+    rounded corners=3pt,
+    draw,
+    densely dashed,
+    minimum width=2.2cm,
+    minimum height=1.0cm,
+    inner sep=3pt,
+    font=\footnotesize
+  },
+  arrow/.style={
+    -{Stealth[length=2.2mm]},
+    thick
+  }
+}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+% \linenumbers              % uncomment to enable line numbering for review
+
+% ============================================================
+%  FRONT MATTER
+% ============================================================
+
+% Running headers
+\shorttitle{Using ML to Detect Architectural Smells in Microservices at Runtime}
+\shortauthors{N.\,G.~ElNaggar, S.~Makady and M.~El-Ramly}
+
+% Title
+\title[mode = title]{TraceLens: An Approach for Detecting Architectural Smells in Microservices at Runtime Using Machine Learning }
+
+% ---------- Authors ----------
+% First author (corresponding)
+\author[1,2]{Nourhan Gamal ElNaggar}
+\cormark[1]
+\credit{Conceptualization, Methodology, Software, Data curation, Investigation, Formal analysis, Validation, Visualization, Writing -- original draft}
+% Second author (corresponding)
+\author[1]{Soha Makady}
+\cormark[1]
+\ead{s.makady@fci-cu.edu.eg}
+\credit{Supervision, Conceptualization, Methodology, Validation, Writing -- review \& editing, Project administration}
+% Third author
+\author[1,3]{Mohammad El-Ramly}
+\credit{Supervision, Conceptualization, Methodology, Validation, Writing -- review \& editing, Project administration}
+% Corresponding-author text
+\cortext[1]{Corresponding authors}
+% ORCIDs
+
+% ---------- Affiliations ----------
+\affiliation[1]{organization={Faculty of Computing and Artificial Intelligence, Cairo University},
+            city={Cairo},
+            postcode={12613},
+            country={Egypt}}
+
+\affiliation[2]{organization={Faculty of Computing and Information Sciences, Egypt University of Informatics},
+            city={Cairo},
+            postcode={11835},
+            country={Egypt}}
+
+\affiliation[3]{organization={University of London Branch in the European Universities in Egypt},
+            city={Cairo},
+            country={Egypt}}
+
+% ---------- Abstract ----------
+\begin{abstract}
+Architectural smells are recurring design flaws that arise in microservice-based architectures due to suboptimal service decomposition, inappropriate runtime dependencies, or configuration shortcuts, and are known to degrade performance, maintainability, and evolvability. Existing detection techniques---such as Arcan, Designite, and the MSA Smell Detector (MSANose)---operate primarily through static analysis or fixed heuristics, which prevents them from capturing behaviour-driven architectural smells that manifest only under real workloads. Prior machine-learning (ML)--based approaches rely almost exclusively on code-level metrics and rarely assess whether their models remain effective across heterogeneous microservice-based applications. Detecting architectural smells in microservices is therefore particularly challenging, as services interact dynamically, workload patterns continuously reshape runtime dependencies, and runtime manifestations of smells cannot be inferred reliably from source code alone. This paper presents TraceLens, a trace-driven framework for microservice architectures that reuses distributed tracing telemetry (Zipkin) to reconstruct runtime service-dependency graphs and extract graph- and path-based indicators, including fan-in/fan-out, betweenness centrality, request-path entropy, latency variance, database co-access, and API-version usage. These indicators are fed into a hybrid detection approach combining lightweight ML models with deterministic runtime rules to identify multiple behaviour-driven architectural smells. The framework is evaluated on three microservice systems of varying domains and sizes---Bookstore, Spring PetClinic, and NeoShop---and compared against established static analysis approaches for architectural smell detection (Arcan, MSANose, and Designite). Across all projects, TraceLens achieves an aggregate $F_1$ score of $0.716$ (recall $0.868$, precision $0.611$), improving by $14$--$54$ percentage points over the best-performing baseline within its supported scope, with scores computed via micro-averaging across systems. On Spring PetClinic, TraceLens reaches an $F_1$ score of $0.938$ with only two false positives. In addition, the ground-truth dataset used for evaluation was independently reviewed and validated by an industrial microservices architect. Overall, the results demonstrate that runtime telemetry provides reliable architectural evidence and that combining ML with deterministic rules improves the detection of behaviour-driven architectural smells in microservice-based systems.
+\end{abstract}
+
+% ---------- Highlights ----------
+\begin{highlights}
+\item TraceLens is a runtime ML-based framework for detecting architectural smells in microservices
+\item Uses distributed traces to extract interpretable runtime features
+\item Combines machine learning with deterministic rules for robust detection
+\item Achieves up to 0.938 $F_1$ score and outperforms static and dynamic baselines
+\end{highlights}
+
+% ---------- Keywords ----------
+\begin{keywords}
+Microservice architecture \sep architectural smells \sep machine learning \sep dynamic analysis \sep distributed tracing
+\end{keywords}
+
+\maketitle
+
+% ============================================================
+%  MAIN TEXT
+% ============================================================
+
+\section{Introduction}\label{sec:intro}
+Architectural smells are recurring design problems at the architectural level of a software system that signal architectural decay and increased technical debt~\citep{Taibi2018,Cerny2023a}. In microservice-based systems (MSAs), architectural smells commonly arise from suboptimal service decomposition, excessive inter-service coupling, shared data persistence, and insufficient governance of service interfaces~\citep{Taibi2018,Ding2022,Pinheiro2022}. Empirical studies report that the presence of microservice architectural smells correlates with reduced maintainability, performance degradation, scalability limitations, and reliability issues in industrial systems~\citep{Pinheiro2022,Zhong2022}. Unlike code-level smells, which affect localized implementation constructs, architectural smells concern system-wide design decisions and inter-service relationships, making them harder to detect and more costly to remediate~\citep{Cerny2023a,Ding2022}.
+
+Early catalogs and mapping studies identified microservice-specific architectural smells and anti-patterns and organized them into \emph{families of smells}, including service granularity, communication, and data management~\citep{Taibi2018,Ding2022,Pinheiro2022,Cerny2023a}. These families encompass concrete architectural smells such as \emph{Hub-like Service}, \emph{Shared Persistence}, \emph{Greedy Service}, and \emph{Unversioned API}, and tertiary reviews further standardize terminology by emphasizing that many microservice architectural smells are \emph{behaviour-driven}, meaning that their manifestations depend on runtime interactions, traffic patterns, and workload characteristics rather than solely on static design artifacts~\citep{Cerny2023a,Pinheiro2022}.
+
+Automated detection approaches for microservice architectural smells can be broadly categorized into static, dynamic, metric-based, and machine-learning-based approaches. Static approaches analyze source code or design models to identify structural dependencies and architectural violations. Representative examples include \emph{Arcan}~\citep{Fontana2017,Fontana2019} and \emph{Designite}~\citep{Sharma2016}, which detect architectural and design smells by analyzing compile-time dependencies and object-oriented metrics. While these approaches provide precise static insights, they operate on design-time artifacts and primarily target monolithic or compile-time architectures, limiting their ability to capture runtime interaction patterns.
+
+Microservice-oriented static approaches such as the \emph{MSA Smell Detector (MSANose)}~\citep{Walker2020} extend static analysis by reconstructing REST call graphs and checking microservice-specific design rules. Nevertheless, these approaches still rely on design-time dependencies and cannot observe workload-dependent behaviour, such as dynamic fan-in/fan-out, runtime service centrality, or database co-access under load~\citep{Walker2020,Pinheiro2022}.
+
+Dynamic approaches rely on runtime telemetry to analyze microservice interactions during execution, with distributed tracing recording end-to-end request flows across multiple services to capture causal relationships between service invocations along with timing and metadata information~\citep{Sigelman2010}. For example, \emph{Aroma}~\citep{Bacchiega2022} consumes Zipkin distributed traces to reconstruct runtime service-dependency graphs and detect architectural smells such as \emph{Shared Persistence}, \emph{Cyclic Dependency}, and \emph{Missing API Gateway}. However, Aroma and similar dynamic approaches rely on handcrafted rules and fixed thresholds calibrated for specific case studies, which are difficult to generalize across systems and workloads, are sensitive to traffic variations, and often require manual configuration by domain experts, thereby limiting their applicability in evolving microservice environments~\citep{Bacchiega2022,Pinheiro2022}.
+
+Metric-based approaches compute architecture-level metrics---such as coupling, cohesion, or service size---either from static artifacts or runtime observations and then apply predefined thresholds or clustering techniques to identify anomalous services~\citep{Wang2024,LinoDaniel2024}. Although these approaches offer quantitative summaries of architectural structure, they typically lack explicit runtime causality and remain sensitive to metric selection and threshold calibration. The challenge is that metric calibration varies significantly across projects and domains~\citep{Pinheiro2022}.
+
+Machine learning (ML) has been successfully applied to detect code smells and runtime anomalies in other software engineering contexts~\citep{Barbez2020,Oliveira2020,Meng2021,Zhang2022}. However, its application to microservice architectural smell detection remains limited. Existing ML-based approaches often operate on code metrics or logs, cover a narrow subset of smell types, or do not exploit distributed traces as first-class architectural evidence~\citep{Pinheiro2022,Cerny2023a}. The integration of distributed tracing with interpretable runtime features and adaptive ML-based decision models for microservice architectural smell detection remains largely unexplored.
+
+Overall, prior work reveals four key limitations. First, static and design-time approaches fail to detect behaviour-driven architectural smells---such as \emph{Hub-like Service}, \emph{Shared Persistence}, \emph{Greedy Service}, and \emph{Unversioned API}---whose manifestations depend on runtime interactions and workload characteristics~\citep{Taibi2018,Cerny2023a}. Second, dynamic approaches largely rely on handcrafted rules and fixed thresholds, which do not generalize well across heterogeneous architectures and workload profiles~\citep{Bacchiega2022}. Third, existing ML-based approaches rarely incorporate runtime indicators derived from distributed traces, such as request-path entropy, latency variance, runtime service centrality, or database co-access~\citep{Pinheiro2022}. Finally, cross-system validation remains limited, with many approaches evaluated on single applications or small-scale case studies, hindering conclusions about generalizability across heterogeneous microservice architectures~\citep{Cerny2023a}.
+
+To address these limitations, we propose \emph{TraceLens}, a dynamic ML-based framework that treats distributed traces as first-class architectural evidence for microservice systems. TraceLens reuses distributed tracing telemetry collected during normal system execution, reconstructs runtime caller$\rightarrow$callee service-dependency graphs, and extracts interpretable runtime features capturing microservice interaction structure and behaviour, including fan-in/fan-out, betweenness centrality, latency statistics, request-path entropy, database co-access, and API-version usage. These features are analyzed using a hybrid detection strategy that combines lightweight ML classifiers with deterministic, rule-based detectors where strong runtime evidence is available (e.g., shared database access). TraceLens is designed to target behaviour-driven architectural smells whose manifestations depend on runtime interactions rather than static code structure, with the framework's contributions centered on four such smells---\emph{Shared Persistence}, \emph{Hub-like Service}, \emph{Greedy Service}, and \emph{Unversioned API}---each having a clear, well-established runtime signature (database co-access, centrality and fan-in/fan-out, workload breadth, and API versioning, respectively) and each corresponding to smell categories widely covered in prior microservice smell catalogs~\citep{Taibi2018,Ding2022,Cerny2023a}. These four smells form the primary scope of this study's research questions and evaluation focus. The same runtime feature pipeline (Section~\ref{subsec:features}) is general enough to additionally support detection of six further smells---\emph{Insufficient Modularization}, \emph{Broken Modularization}, \emph{Unnecessary Abstraction}, \emph{Service Intimacy}, \emph{ESB Usage}, and \emph{Cyclic Dependency}---using the same hybrid ML-and-rules methodology, and we report detection results for all ten smells throughout the evaluation (Section~\ref{sec:results}) to give a complete picture of the framework's coverage. Narrowing the paper's primary contribution to four smells keeps the scope of the research questions and threats-to-validity discussion tractable, while the additional six demonstrate that the underlying approach generalizes beyond its core target set.
+
+The work is guided by the following research questions:
+\begin{description}
+\item[RQ1] How accurately does TraceLens detect behaviour-driven architectural smells in microservice systems when compared with representative static and baseline approaches (Arcan, Designite, MSANose)?
+\item[RQ2] How do runtime execution characteristics---such as workload variability and trace coverage---affect the detection accuracy and cross-system generalization of TraceLens?
+\item[RQ3] How do different categories of runtime evidence contribute to correct detections and misclassifications of architectural smells across the studied microservice systems?
+\item[RQ4] How reliable is the ground-truth dataset used for evaluating architectural smell detection, as assessed through independent expert review?
+\end{description}
+
+This paper makes four contributions:
+\begin{enumerate}
+\item A \textbf{hybrid dynamic detection framework}, TraceLens, that integrates runtime evidence extracted from distributed traces with ML models and deterministic rules to detect behaviour-driven architectural smells in microservice systems.
+\item A \textbf{runtime feature taxonomy} that systematically links categories of runtime evidence to specific microservice architectural smells, supporting interpretability and analysis of detection outcomes.
+\item A \textbf{comparative empirical evaluation} on three Java/Spring microservice systems (Bookstore\footnote{\xurl{https://github.com/devdcores/BookStoreApp-Distributed-Application}}, NeoShop\footnote{\xurl{https://github.com/AmrElsebaey/NeoShop}}, Spring PetClinic\footnote{\xurl{https://github.com/spring-petclinic/spring-petclinic-microservices}}) demonstrating that TraceLens outperforms representative static and dynamic baselines within their respective scopes.
+\item A \textbf{validated ground-truth dataset} of architectural smell instances, constructed through manual inspection of code, configuration, and runtime behaviour, and independently reviewed by an industrial microservices architect to support replicability and future research.
+\end{enumerate}
+
+The remainder of the paper is organized as follows. Section~\ref{sec:related} reviews the literature on microservice architectural smells and surveys existing detection approaches across static, dynamic, metric-based, and machine-learning-based categories. Section~\ref{sec:method} presents the TraceLens framework, including trace collection and normalization, runtime feature extraction, hybrid detection, and the evaluation metrics used in this study. Section~\ref{sec:setup} describes the experimental setup, including the benchmark systems, workload design and trace collection process, ground-truth construction, and evaluation scope. Section~\ref{sec:results} reports the empirical results and answers the research questions through per-system, cross-project, and evidence-based analyses. Section~\ref{sec:discussion} discusses the broader implications of the findings for runtime architectural smell detection in microservice systems. Section~\ref{sec:threats} outlines the threats to validity. Finally, Section~\ref{sec:conclusion} presents future research directions and concludes the paper.
+
+\section{Related Work}\label{sec:related}
+This section positions TraceLens within the broader body of research on microservice architectures and architectural smell detection. We first review how prior work has cataloged and classified microservice smells, and then survey automated detection techniques following the same taxonomy introduced in Section~\ref{sec:intro}. Specifically, we organize the literature into four categories: static analysis, dynamic analysis, architecture-level metric-based approaches, and machine-learning-based approaches.
+
+\subsection{Microservice Smells: Background, Catalogs, and Classifications}
+Early research by \citet{Taibi2018} established that microservice-based systems exhibit architectural smells and anti-patterns that differ fundamentally from traditional code-level smells, as they arise from system-wide design decisions and inter-service interactions. Through interviews with 72 industry practitioners, \citet{Taibi2018} compiled one of the earliest catalogs of microservice architectural smells, identifying recurring design issues related to service granularity, data management, and inter-service communication. This work provided foundational background by demonstrating that architectural smells in microservices stem from organizational, architectural, and runtime concerns rather than localized implementation defects.
+
+Subsequent studies expanded and structured these early observations. \citet{Ding2022} conducted a comprehensive mapping study and classified 22 microservice architectural smells into five smell families---Design, Deployment, Monitoring \& Logging, Communication, and Team/Tool organization---highlighting that architectural smells can emerge across multiple phases of a microservice system's lifecycle. This classification clarified that individual smells are concrete instances within broader architectural concern categories rather than isolated phenomena.
+
+Systematic and tertiary reviews have further consolidated and standardized the landscape of microservice architectural smells. \citet{Pinheiro2022} documented 77 distinct smells across the literature and surveyed available detection techniques, observing that many smells remain insufficiently supported by automated tools. \citet{Dutra2025} later cataloged over one hundred microservice architectural smells and summarized known refactoring strategies, reflecting increasing attention to both detection and remediation. To unify terminology and reduce ambiguity, \citet{Cerny2023a} performed a tertiary review that de-duplicated smell definitions, established a common vocabulary, and compared detection strategies across static, dynamic, and trace-based approaches.
+
+Importantly, prior empirical studies provide evidence that the architectural smells emphasized in this work---\emph{Shared Persistence}, \emph{Hub-like Service}, \emph{Greedy Service}, and \emph{Unversioned API}---have measurable negative impacts on microservice systems. Shared Persistence has been shown to increase deployment coupling and hinder independent service evolution, directly undermining scalability and fault isolation~\citep{Taibi2018,Pinheiro2022}. Hub-like Service centralizes communication paths, creating performance bottlenecks and single points of failure under load~\citep{Cerny2023a,Zhong2022}. Greedy Service violates service autonomy by accumulating excessive responsibilities, leading to reduced maintainability and increased change-proneness~\citep{Ding2022,Pinheiro2022}. Unversioned API usage has been linked to backward-compatibility issues and cascading runtime failures during service evolution~\citep{Taibi2018,Cerny2023a}. Empirical evidence from industrial studies further confirms that these architectural smells correlate with degraded performance, reliability issues, and growing architectural technical debt in microservice-based systems~\citep{Zhong2022}.
+
+To position these key smells within the broader landscape of microservice architectural issues, Table~\ref{tab:smell-definitions} summarizes the wider set of architectural smells considered in this study along with their operational definitions, following established microservice smell catalogs and tertiary reviews.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{Architectural smells covered in this study and their operational definitions.}
+\label{tab:smell-definitions}
+\begin{tabularx}{\linewidth}{@{}p{3.8cm} X@{}}
+\toprule
+\textbf{Architectural smell} & \textbf{Operational definition} \\
+\midrule
+Shared Persistence &
+Multiple microservices access and modify the same physical database or schema at runtime, violating the database-per-service principle and introducing strong data-layer coupling~\citep{Taibi2018,Pinheiro2022}. \\
+Service Intimacy &
+One service relies on or manipulates the internal data structures or entities of another service beyond coarse-grained APIs, reducing service autonomy and independent evolution~\citep{Taibi2018,Cerny2023a}. \\
+Greedy Service &
+A service that accumulates excessive responsibilities, observable through orchestration of multiple downstream services, broad operation diversity, and increased runtime complexity~\citep{Ding2022,Pinheiro2022}. \\
+Hub-like Service &
+A non-gateway service that mediates a disproportionate share of inter-service communication, characterized by high fan-in/fan-out and centrality at runtime, leading to bottlenecks and single points of failure~\citep{Cerny2023a,Zhong2022}. \\
+ESB Usage &
+The presence of a service that behaves as an enterprise service bus by centralizing routing, transformation, and coordination logic, instead of delegating responsibilities to autonomous services~\citep{Taibi2018,Cerny2023a}. \\
+No API Gateway &
+External clients directly invoke multiple internal services without a unified gateway, exposing internal structure and complicating cross-cutting concerns such as security and versioning~\citep{Taibi2018,Ding2022}. \\
+Unversioned API &
+Public service endpoints are exposed without explicit version identifiers (e.g., missing \texttt{/v1}), preventing backward-compatible API evolution and safe deployment of breaking changes~\citep{Taibi2018,Cerny2023a}. \\
+Insufficient Modularization &
+Heterogeneous responsibilities or domain concepts are grouped within the same service, indicating poor service decomposition and blurred architectural boundaries~\citep{Taibi2018,Ding2022}. \\
+Broken Modularization &
+Architectural responsibilities are split or intertwined across services in a way that violates clear module boundaries, leading to tangled dependencies and change ripple effects~\citep{Taibi2018,Pinheiro2022}. \\
+Unnecessary Abstraction &
+Additional abstraction layers or shared modules introduce complexity without reducing coupling or improving reuse, increasing maintenance overhead~\citep{Ding2022,Pinheiro2022}. \\
+Unstable Dependency &
+A service depends on frequently changing or volatile services at runtime, making it sensitive to downstream failures, latency variation, and interface changes~\citep{Taibi2018,Ding2022}. \\
+Cyclic Dependency &
+Two or more services participate in mutual runtime invocation cycles, complicating reasoning, testing, deployment, and independent evolution~\citep{Taibi2018,Cerny2023a}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Automated Smell Detection Techniques}
+\citet{Fontana2017}, \citet{Sharma2016}, \citet{Walker2020}, \citet{Bacchiega2022}, \citet{Wang2024}, and \citet{LinoDaniel2024} have proposed a variety of techniques and tools to automatically detect microservice smells. Broadly, these approaches fall into four categories consistent with the introduction: (1) static analysis of code and architecture adapted to microservice contexts, (2) dynamic analysis using traces to capture behaviour-driven smells, (3) architecture-level metric-based approaches that compute structural indicators, and (4) machine-learning-based approaches that learn detection models from metrics, logs, or traces.
+
+\paragraph{Static analysis approaches.}
+Static analysis remains the traditional basis for architectural smell detection. \emph{Arcan}~\citep{Fontana2017} identifies structural issues such as cycles and excessive coupling through dependency analysis, while \emph{Designite}~\citep{Sharma2016} computes object-oriented \emph{code-level} metrics to detect design smells. Although both tools provide precise compile-time insights, they inherently lack visibility into runtime behaviour and workload-dependent interactions.
+
+To extend static detection into microservices, \emph{MSANose}~\citep{Walker2020} reconstructs REST call graphs and identifies eleven microservice-specific smells. While it adapts structural analysis and code-derived metrics to multi-service architectures, it still operates on design-time dependencies rather than runtime telemetry. The $\mu$TOSCA toolchain~\citep{soldani2021mutosca} takes a related but distinct approach: it reconstructs a typed topology graph of a microservice-based application by combining static mining of Kubernetes manifest files with a dynamic mining step that sniffs raw network packets from a running deployment, and it then automatically detects four architectural smells (e.g., \emph{shared persistence}, \emph{wobbly service interaction}) and proposes corresponding refactorings. Unlike TraceLens, $\mu$TOSCA's dynamic mining relies on low-level packet sniffing rather than reusing existing distributed-tracing infrastructure such as Zipkin, and its detection logic is purely rule-based rather than combining machine learning with deterministic rules. Other static frameworks~\citep{Fontana2019,Samoes2023} highlight maintainability concerns but share the same limitation: they cannot detect behavior-dependent smells that emerge only under real workloads.
+
+\paragraph{Dynamic analysis.}
+Dynamic approaches use distributed tracing or runtime telemetry to detect behavior-driven smells that static methods overlook. Representative examples such as \emph{Aroma}~\citep{Bacchiega2022} demonstrate the potential of trace-driven detection. Røhne et al.~\citep{rohne2024graph} propose a related telemetry-derived graph model, the Granular Hardware Utilization-Based Service Dependency Graph (GHUBS), which augments traditional service-dependency graphs with per-service hardware utilization metrics and formally defines detection algorithms for three anti-patterns---\emph{Inappropriate Service Intimacy}, \emph{Microservice Greedy}, and \emph{Megaservice}---validated on synthetic data and on the DeathStarBench benchmarking suite. De Braz et al.~\citep{de2025dynamic} similarly propose four stack-agnostic detection strategies for runtime antipatterns, including \emph{Bottleneck Service} and \emph{Cyclic Dependency}, and notably validate their approach on Spinnaker, a real production-grade continuous-delivery platform, rather than the toy or synthetic projects common in prior dynamic-analysis studies (including Aroma itself). Both approaches, however, rely on purely rule-based or graph-pattern detection rather than a hybrid ML and rules-based strategy, and neither targets the \emph{Shared Persistence}, \emph{Hub-like Service}, \emph{Greedy Service}, or \emph{Unversioned API} smells that TraceLens focuses on. One partial exception is De Braz et al.'s \emph{Bottleneck Service}, which overlaps conceptually with TraceLens' \emph{Greedy Service} and \emph{Hub-like Service} smells. However, traditional dynamic approaches rely on handcrafted rules and fixed thresholds (e.g., centrality or fan-in/fan-out cutoffs)~\citep{Bacchiega2022,Pinheiro2022} that limit generalizability: such thresholds are typically calibrated for specific systems and workloads, making them sensitive to traffic variation, system scale, and deployment context. As a result, these approaches often require manual tuning and may produce unstable detections across heterogeneous microservice environments. Other trace-based studies detect hub-like or greedy behavior but similarly depend on handcrafted heuristics.
+
+Recent work on trace--log fusion and graph-based analysis further shows that integrating path structure, latency distributions, and semantic tags can yield richer representations of runtime anomalies and service interaction behavior~\citep{Zhang2022,Meng2021}. These advances highlight the potential of runtime telemetry as a source of architectural evidence, but they do not by themselves provide general ML-based architectural smell detectors for microservice systems.
+
+\paragraph{Architecture-level metric-based approaches.}
+Beyond purely static code analysis and dynamic runtime analysis, researchers have proposed metric-based approaches that detect microservice architectural smells through quantitative indicators computed at the architectural level. \citet{Wang2024} introduced \emph{ASDMG}, which clusters business topics derived from service APIs to detect service granularity smells and identify overly coarse- or fine-grained services. \citet{LinoDaniel2024} proposed $\mu$SVision, a configurable metric-based framework for detecting microservice anomalies across heterogeneous technology stacks. These approaches rely on architectural indicators derived from static artifacts or aggregated system observations and use them as the primary basis for detection. While they provide useful quantitative views of service decomposition and dependency structure, they do not exploit end-to-end runtime causality or workload-sensitive interaction patterns in the way trace-driven approaches do.
+
+\paragraph{Machine-learning--based approaches.}
+Machine learning has been successfully applied to smell detection and anomaly detection in related software engineering contexts, where learned models can adapt better than fixed thresholds or handcrafted rules~\citep{Barbez2020,Oliveira2020,Meng2021,Zhang2022}. In the context of architectural smell detection, however, existing ML-based approaches remain limited~\citep{Pinheiro2022,Cerny2023a}. They often rely on static code metrics or log-derived indicators rather than distributed traces, focus on a narrow subset of smell types, and are rarely evaluated across multiple heterogeneous microservice systems, which limits evidence of cross-system generalization~\citep{Pinheiro2022,Cerny2023a}. As a result, the combination of distributed tracing, interpretable runtime features, and adaptive ML-based decision models for microservice architectural smell detection remains underexplored. TraceLens addresses this gap by coupling runtime trace analysis with lightweight ML models while retaining deterministic rules for high-confidence runtime evidence.
+
+\section{TraceLens: The Proposed Framework}\label{sec:method}
+This section presents \emph{TraceLens}, the proposed framework for detecting behaviour-driven architectural smells in microservice systems using runtime telemetry. The section provides a high-level overview of the framework and then details how distributed traces are reused, normalized, and transformed into runtime features that feed a hybrid detection mechanism combining machine learning and deterministic rules.
+
+\begin{center}
+\vspace{0.3cm}
+\scalebox{1.2}{
+\begin{tikzpicture}[
+    node distance=0.5cm,
+    every node/.style={align=center, font=\small}
+  ]
+  \node[box, minimum width=1.8cm, minimum height=0.85cm] (c1) {(1)\\Trace Collection};
+  \node[box, minimum width=1.8cm, minimum height=0.85cm, right=of c1] (c2) {(2)\\Normalization};
+  \node[box, minimum width=1.8cm, minimum height=0.85cm, right=of c2] (c3) {(3)\\Feature\\Extraction};
+  \node[box, minimum width=1.8cm, minimum height=0.85cm, right=of c3] (c4) {(4)\\Hybrid\\(ML+Rules)};
+  \node[doc, minimum width=1.8cm, minimum height=0.85cm, right=of c4] (c5) {(5)\\Reports \&\\CSVs};
+  \draw[arrow] (c1) -- (c2);
+  \draw[arrow] (c2) -- (c3);
+  \draw[arrow] (c3) -- (c4);
+  \draw[arrow] (c4) -- (c5);
+\end{tikzpicture}
+}
+\vspace{0.2cm}
+
+\textbf{Figure 1:} TraceLens workflow overview: from trace collection to hybrid detection and result reporting.\label{fig:workflow}
+\vspace{0.2cm}
+\end{center}
+
+\subsection{Framework Overview}\label{subsec:overview}
+TraceLens follows a five-stage workflow, illustrated in Fig.~1: (1) reuse of distributed traces collected under representative workloads, (2) normalization of trace spans and reconstruction of a caller$\rightarrow$callee runtime dependency graph, (3) extraction of runtime features at the service and interaction level, (4) hybrid detection combining lightweight ML models with deterministic rules, and (5) generation of smell reports and CSV artifacts for analysis and replication.
+
+\subsection{Trace Collection and Normalization}\label{subsec:traces}
+TraceLens reuses distributed traces collected from Zipkin\footnote{\url{https://zipkin.io/}} while each microservice system is exercised under representative workloads generated using Apache JMeter\footnote{\url{https://jmeter.apache.org/}}. Rather than generating traces itself, TraceLens analyzes traces produced by the tracing infrastructure during workload execution. A distributed trace represents the end-to-end execution of a single user request as it propagates across multiple microservices, capturing the causal ordering, timing, and context of inter-service interactions~\citep{Sigelman2010}. The term \emph{distributed trace} is used to distinguish these traces from single-service execution logs, as architectural smell detection requires visibility across service boundaries rather than isolated local executions.
+
+Each distributed trace is composed of multiple \emph{spans}, where each span represents a unit of work executed by a single service as part of the overall request. Every span includes core identifiers (\texttt{traceId}, \texttt{spanId}, \texttt{parentId}), which encode the hierarchical caller$\rightarrow$callee relationships between services, service-level metadata (\texttt{serviceName}, \texttt{operationName}), and timing attributes (\texttt{timestamp}, \texttt{duration}).
+
+Spans also contain additional semantic \emph{tags}, exposed by Zipkin as key--value annotations describing the semantic context of execution, including HTTP information (request method, request path, response status code), database access metadata, and framework-level controller identifiers when available. As shown in Table~\ref{tab:zipkin-span}, these semantic tags are summarized under the \texttt{tags} field and constitute a primary source of runtime context consumed by TraceLens during feature extraction.
+
+\begin{table}[H]
+\centering
+\caption{Representative Zipkin span from the Bookstore system showing the key fields reused by TraceLens.}
+\label{tab:zipkin-span}
+\small
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}p{2.4cm} p{7.6cm} p{4.2cm}@{}}
+\toprule
+\textbf{Field} & \textbf{Description} & \textbf{Example value} \\
+\midrule
+traceId &
+Unique identifier of a distributed request spanning multiple services. &
+03b6bec8dc8e3661 \\
+spanId &
+Identifier of the current span representing a single service operation. &
+86830135cbad0b72 \\
+parentId &
+Identifier of the parent span, used to reconstruct caller$\rightarrow$callee relationships between services. &
+20c3292bb9777b78 \\
+serviceName &
+Name of the microservice that generated the span. &
+bookstore-billing-service \\
+operationName &
+Logical operation executed by the service, typically corresponding to an HTTP endpoint. &
+GET /address/\{addressId\} \\
+timestamp &
+Start time of the span execution. &
+2025-01-20 23:26:10.282595150 \\
+duration (\textmu s) &
+Execution time of the operation in microseconds. &
+87922 \\
+tags &
+Semantic metadata describing HTTP, database, and controller-level context used for runtime feature extraction. &
+\{http.method=GET, http.status\_code=500, \dots\} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Raw traces are exported as CSV files and undergo a normalization step before analysis to ensure that runtime features extracted from traces are comparable across services, executions, and systems. Specifically, TraceLens performs: (i) canonicalization of operation names and request paths by replacing parameter values with templates, (ii) alignment and standardization of timestamps to a common time reference, (iii) validation and repair of missing or inconsistent parent--child span links, and (iv) normalization of tag keys to a consistent vocabulary across services.
+
+After normalization, spans are used to reconstruct the caller$\rightarrow$callee runtime dependency graph that serves as the basis for feature extraction, with runtime signals such as error responses (e.g., HTTP~500), latency variations, fan-in/fan-out patterns, and shared database access---illustrated in Table~\ref{tab:zipkin-span}---interpreted as evidence of distinct architectural interaction patterns. Rather than using these signals in isolation, TraceLens aggregates them across requests and services to derive stable runtime features that support detection of behaviour-driven architectural smells.
+
+\subsection{Feature Extraction}\label{subsec:features}
+To detect runtime architectural smells, TraceLens extracts a compact set of features from Zipkin v2 spans and the reconstructed caller$\to$callee graph, with feature design grounded in prior work on dynamic architecture reconstruction, trace-based anomaly detection, and microservice smell catalogs~\citep{Bacchiega2022,Meng2021,Zhang2022,Taibi2018,Cerny2023a,Gamage2021,Tommasel2019,Wang2024}. Rather than relying on a large, opaque set of metrics, TraceLens organizes feature extraction into a small number of interpretable feature groups. Each group captures a distinct class of runtime symptoms that prior studies have associated with architectural smells, such as hub-like services, shared persistence, and wrong cuts. Table~\ref{tab:feature-groups} provides a high-level summary of these feature groups, their rationale, and the smell families they support; to keep the presentation focused, low-level feature definitions and source-field mappings are deferred to Appendix~\ref{app:feature-glossary}.
+
+Feature extraction proceeds in seven groups: (1) graph topology, (2) latency and timing, (3) path structure and entropy, (4) data-access and DB sharing, (5) error and retry patterns, (6) role inference and gateway masking, and (7) async and concurrency signals, as detailed in Table~\ref{tab:feature-groups}.
+
+\begin{table}[H]
+\centering
+\caption{TraceLens runtime feature groups, rationale, and architectural smell coverage.}
+\label{tab:feature-groups}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{2cm} p{2.4cm} p{5.0cm} p{4cm}@{}}
+\toprule
+\textbf{Feature group} &
+\textbf{Representative features} &
+\textbf{Rationale (with references)} &
+\textbf{Smell families supported} \\
+\midrule
+Graph topology &
+In/out-degree, total degree, betweenness, SCC membership, path depth, fan-in/fan-out &
+Centrality and dependency structure from runtime graphs are effective indicators of hubs, ESB-like mediators, and cycles~\citep{Gamage2021,Bacchiega2022,Hubener2022,Tommasel2019}. &
+Hub-like service, ESB usage, Greedy service, Cyclic dependency, Wrong cuts \\[0.4ex]
+Latency \& timing &
+Mean/median/max latency, latency standard deviation, simple multi-hop latency stats &
+Latency dispersion reveals overloaded orchestrators and poorly decomposed responsibilities~\citep{Meng2021,Ma2020,Du2018}. &
+Greedy/overloaded service, Mediator overload, Wrong cuts, Intimacy-related bottlenecks \\[0.4ex]
+Path structure \& entropy &
+Number of distinct operations, path-segment frequency, path-segment entropy &
+High path diversity and entropy indicate mixed responsibilities and potential wrong service cuts~\citep{Taibi2018,Ding2022,Pinheiro2022}. &
+Insufficient modularization (wrong cuts), Unnecessary abstraction, ESB-like routing \\[0.4ex]
+Data-access \& DB sharing &
+Number of DBs per service, services per DB, DB/SQL tags and JDBC URLs &
+Multiple services accessing the same DB instance/schema violate database-per-service and create strong coupling~\citep{Taibi2018,Zhong2022,AbuHassan2021}. &
+Shared persistence, Service intimacy, Data-coupling smells \\[0.4ex]
+Error \& retry patterns &
+Count/rate of 4xx/5xx, error bursts, retry indicators &
+Clusters of failures and retries correlate with overloaded mediators or unstable dependencies~\citep{Du2018,Meng2021}. &
+Greedy/overloaded service, Fragile mediator, communication smells \\[0.4ex]
+Role inference \& gateway masking &
+Gateway flags from naming/ports, infra-role heuristics &
+Identifying gateways and infrastructure services prevents systematic misclassification as hub/ESB smells~\citep{Gamage2021,Bacchiega2022,Hubener2022}. &
+Reduces false positives for Hub-like and ESB usage; clarifies smell scope \\[0.4ex]
+Async \& concurrency &
+Async span count, parallel fan-out indicators, span-gap patterns &
+Strong parallel fan-out and aggregation are characteristic of orchestrators and ESB-like mediators~\citep{Maruf2022,Ma2020}. &
+ESB usage, Mediator smells, Greedy orchestrator \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Graph topology}
+TraceLens constructs a runtime caller$\rightarrow$callee dependency graph after trace normalization and uses this graph as the basis for extracting structural features including total degree, in-degree, out-degree, fan-in/fan-out ratios, betweenness centrality, path depth, and membership in strongly connected components (SCCs). These features are derived directly from the reconstructed runtime graph and are not reused from external analyses.
+
+
+TraceLens uses these graph-topology features to infer architectural roles indicative of behaviour-driven smells: persistently high centrality and fan-in/fan-out across workloads provide evidence for \emph{Hub-like Service} and \emph{Greedy Service}, while non-trivial SCCs signal runtime \emph{Cyclic Dependency}~\citep{Gamage2021,Bacchiega2022,Hubener2022}. These features are aggregated across requests to reduce noise and serve as inputs to the hybrid detection stage.
+
+TraceLens uses these graph-topology features to infer architectural roles indicative of behaviour-driven smells: persistently high centrality and fan-in/fan-out across workloads provide evidence for \emph{Hub-like Service} and \emph{Greedy Service}, while non-trivial SCCs signal runtime \emph{Cyclic Dependency}. These features are aggregated across requests to reduce noise and serve as inputs to the hybrid detection stage.
+
+
+\subsubsection{Latency and timing}
+TraceLens derives timing features from normalized span durations to characterize runtime performance behavior at the service level. For each service, it computes the mean latency, maximum latency, and standard deviation of latency across all observed requests, as well as simple multi-hop latency summaries along frequently executed paths.
+
+Mean latency captures the typical response behavior of a service, while maximum latency and standard deviation expose dispersion and long-tail effects~\citep{Zhong2022}. Large variance or extreme maxima indicate unstable performance under load, often caused by excessive responsibilities, coordination overhead, or overloaded service roles~\citep{Ma2020,Zhong2022}. These timing features are computed per service and aggregated across traces to obtain stable estimates.
+
+TraceLens uses latency dispersion rather than raw latency alone to distinguish behaviour-driven smells. Services exhibiting consistently high variance and long-tail behavior, combined with structural evidence from the runtime graph, are more likely to correspond to \emph{Greedy Service} or overloaded mediators~\citep{Zhong2022}. In contrast, benign hubs that primarily forward requests tend to show lower variance despite high fan-in, allowing TraceLens to separate architectural overload from efficient traffic relay.
+
+\subsubsection{Path structure and entropy}
+To capture behavioural heterogeneity, TraceLens analyzes HTTP request paths and operation names observed in traces. After normalization, it computes features including the number of distinct operations handled by a service, the maximum frequency of any path segment, and the entropy of path segments across requests.
+
+Path entropy quantifies how evenly requests are distributed across different endpoints: high entropy indicates that a service handles a diverse and heterogeneous set of responsibilities, while low entropy reflects focused and cohesive behavior~\citep{Zhong2022}. A large number of distinct operations or highly dispersed path structures often signal poor service modularization or mixed responsibilities~\citep{Zhong2022}, and these features are used to infer architectural misalignment rather than isolated anomalies. In TraceLens, high path entropy combined with broad fan-out or elevated latency variance strengthens evidence for \emph{Greedy Service} or mediator-like roles, while concentrated path structures support the absence of such smells. Path-based features are thus interpreted jointly with graph and timing features during detection.
+
+\subsubsection{Data-access and DB tags}
+TraceLens inspects database-related semantic tags exposed in traces (e.g., \texttt{db.*} attributes, JDBC URLs, schema identifiers) to identify runtime data-access relationships. From these tags, it infers which services interact with which physical databases or schemas and computes features such as the number of distinct databases accessed by a service and the maximum number of services sharing the same database instance.
+
+These features provide direct runtime evidence of data coupling across services, as when multiple services consistently access the same database or schema, they violate database-per-service principles and constrain independent evolution~\citep{Taibi2018,Zhong2022}. Unlike code-level inspection, trace-based DB features capture actual runtime usage rather than intended configuration.
+
+TraceLens treats shared database access as high-confidence evidence for \emph{Shared Persistence}, so features derived from DB tags are used in deterministic rule-based detectors within the hybrid pipeline, ensuring that strong runtime signals are handled explicitly rather than inferred indirectly through statistical models~\citep{Zhong2022}.
+
+\subsubsection{Error and retry patterns}
+From HTTP status codes and error-related tags, TraceLens computes the number of 4xx/5xx responses, retry bursts, and error density per service. Persistent failure clusters and retries often co-occur with overloaded orchestrators, fragile mediators, or poorly isolated responsibilities~\citep{Meng2021}. In TraceLens, these metrics do not define smells on their own, but they reinforce hypotheses about \emph{Greedy} or ESB-like behaviour when combined with centrality and latency features.
+
+\subsubsection{Role-inference and gateway masking}
+Because gateways and edge routers naturally exhibit high centrality, TraceLens uses simple name-based heuristics and traffic patterns to flag potential gateways (e.g., service names containing \texttt{gateway}, \texttt{edge}, or \texttt{api-gw}) and to mask them when computing hub-like or ESB candidates. This reduces systematic false positives where a well-implemented API gateway would otherwise be misclassified as a smell.
+
+\subsubsection{Async and concurrency signals}
+Where traces contain explicit async markers or parallel fan-out patterns, TraceLens extracts approximate counts of async spans and concurrent calls. Strong aggregation patterns and parallel fan-out are characteristic of orchestrator and mediator services~\citep{Meng2021}. In TraceLens, these features help distinguish ESB-like behaviour from simple chains of synchronous calls.
+
+Overall, the feature groups summarized in Table~\ref{tab:feature-groups} define the runtime feature design of TraceLens and provide a concise, smell-oriented view of runtime behaviour by explicitly linking low-level runtime signals to architectural concerns observed in microservice systems. Graph topology captures \emph{who talks to whom} and reveals structural coupling and mediation roles; latency and error signals capture \emph{how communication behaves under load}, reflecting performance stress and coordination bottlenecks; path structure and data-access features capture \emph{what each service does}, highlighting responsibility dispersion and data coupling; and role- and async-related features provide essential context for interpreting centrality and fan-out without misclassifying infrastructure services. This grouping makes the rationale behind feature selection explicit and clarifies how each feature family contributes to the detection of specific architectural smell categories. In the next subsection, these features are combined by hybrid ML and rule-based detectors to produce per-service architectural smell predictions.
+
+
+\subsection{Hybrid Detection (ML + Runtime Rules)}\label{subsec:model}
+Each smell uses its targeted feature subset as summarized in Table~\ref{tab:smell-runtime-rules}, with logistic regression trained using class weighting when sufficient labels are available; thresholds maximize $F_1$ via cross-validation. When data are sparse, percentile heuristics and Isolation Forest are used, while \emph{Shared Persistence} uses a deterministic rule ($\geq k$ distinct services share a DB), optionally confirmed by Spring configurations.
+
+
+\begin{table}[H]
+\centering
+\caption{Runtime-detectable smells, dynamic evidence, and detection strategy (ML or rule).}
+\label{tab:smell-runtime-rules}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}L{2.2cm} L{3.8cm} X@{}}
+\toprule
+\textbf{Smell} & \textbf{Definition (runtime view)} & \textbf{Dynamic evidence \& detector strategy} \\
+\midrule
+Shared Persistence &
+Multiple services read/write the \emph{same} physical DB instance/schema. &
+DB tags in Zipkin (\texttt{db.*}, JDBC URLs) together with Spring \texttt{application*.yml/.properties} scanning; features include \texttt{db\_count} and \texttt{shared\_db\_max\_services}. \textbf{Rule:} flag any service with \texttt{db\_count}$\geq 1$ and \texttt{shared\_db\_max\_services}$\geq k$ (default $k=2$). \\
+Hub-like Service &
+A runtime hub relays a disproportionate share of calls between peer services (non-gateway). &
+Graph centrality under load: \texttt{in\_deg}, \texttt{out\_deg}, \texttt{betw}, and \texttt{calls}. \textbf{ML:} logistic regression with \texttt{class\_weight=balanced}. \textbf{Fallback:} top 85--90th percentile in combined degree and betweenness, excluding gateways. \\
+Greedy Service &
+One service accumulates too many responsibilities at runtime. &
+Workload breadth and cost: \texttt{lat\_mean}, \texttt{lat\_max}, \texttt{lat\_std}, \texttt{out\_deg}, and \texttt{calls}. \textbf{ML:} logistic regression. \textbf{Fallback:} high mean/max latency or high out-degree percentile. \\
+Service Intimacy &
+Tight two-way coupling between specific peer services. &
+Mutual-traffic concentration: \texttt{intimacy\_best\_mutual}, \texttt{intimacy\_best\_ratio}, degrees, and calls. \textbf{ML:} logistic regression or Isolation Forest on intimacy features, excluding gateways. \\
+Insufficient Modularization (Wrong Cuts) &
+A service handles heterogeneous request segments or domains. &
+API path dispersion: \texttt{op\_count}, \texttt{seg\_entropy}, and \texttt{seg\_max}, together with degrees and calls. \textbf{ML:} logistic regression. \textbf{Fallback:} \texttt{op\_count} and entropy above the median or 60th percentile. \\
+Unnecessary Abstraction &
+A pass-through service adds little behavior of its own. &
+Low variance but high volume: small \texttt{lat\_std} together with high \texttt{calls}/\texttt{op\_count}. \textbf{Rule:} \texttt{lat\_std}$\leq P_{35}$ and \texttt{calls}$\geq P_{55}$. \\
+Unversioned API &
+Public HTTP routes lack a version prefix (for example, \texttt{/v1}). &
+HTTP path parsing from tags; feature \texttt{pct\_unversioned\_ops}. \textbf{Rule:} flag if at least 60\% of public operations are unversioned, ignoring gateways. \\
+ESB Usage (non-gateway) &
+A non-gateway service behaves like a bus or mediator at runtime. &
+High \texttt{betw} and \texttt{out\_deg} among non-gateway services. \textbf{Rule:} top 88--90th percentile on both measures, with gateways excluded by regex. \\
+Broken Modularization &
+A service exposes overly broad functionality across unrelated segments. &
+Signals similar to wrong cuts, plus a name heuristic such as \texttt{commons}, \texttt{shared}, or \texttt{core}. \textbf{Rule:} \texttt{op\_count} and \texttt{seg\_entropy} above the 60th percentile or a matching name hint. \\
+Cyclic Dependency &
+Services participate in a runtime cycle. &
+Strongly connected components on per-trace service sequences; feature \texttt{cycle\_components}. \textbf{Rule:} membership in an SCC of size greater than 1. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+For calibration and operational robustness, we follow established practices from prior ML-based smell and runtime-anomaly studies: (1) tuning decision thresholds by cross-validation to maximize $F_1$~\citep{Barbez2020}, (2) aggregating trace-level signals to stabilize noisy per-span features~\citep{Maruf2022,Ma2020}, and (3) retaining deterministic rules for crisp evidence that is reliably extractable from spans. Prior dynamic detectors relying purely on fixed thresholds have demonstrated brittleness across workloads and architectures; by combining learned decision boundaries with conservative, high-confidence rules, TraceLens reduces brittle false positives while preserving adaptability and interpretability.
+
+\FloatBarrier
+
+\subsection{Prediction Comparison and Metrics}\label{subsec:metrics}
+We evaluate TraceLens as a binary classifier over labeled $(\textit{Smell},\ \textit{Service})$ pairs, where each pair indicates whether a given architectural smell is present in a specific microservice. For each benchmark system, we define a \emph{ground-truth set} $\mathcal{G}$ containing all manually validated $(\textit{Smell},\ \textit{Service})$ pairs, and a \emph{predicted set} $\mathcal{P}$ containing the pairs reported by TraceLens or a baseline tool.
+
+Based on these sets, we compute standard confusion-matrix counts. A \emph{true positive} ($TP$) corresponds to a pair that is correctly detected by the tool (i.e., it appears in both $\mathcal{P}$ and $\mathcal{G}$). A \emph{false positive} ($FP$) corresponds to a pair reported by the tool that does not exist in the ground truth, while a \emph{false negative} ($FN$) corresponds to a ground-truth pair that the tool fails to detect. Formally, these quantities are defined as:
+\begin{equation}
+TP = |\mathcal{P}\cap\mathcal{G}|,\quad
+FP = |\mathcal{P}\setminus\mathcal{G}|,\quad
+FN = |\mathcal{G}\setminus\mathcal{P}|.
+\label{eq:confusion}
+\end{equation}
+
+Using these counts, we compute the standard information-retrieval metrics. \emph{Precision} measures the proportion of reported smell instances that are correct, while \emph{recall} measures the proportion of ground-truth smells that are successfully detected. The $F_1$ score is the harmonic mean of precision and recall and summarizes the overall detection quality. These metrics are defined as:
+\begin{equation}
+\mathrm{Precision} = \frac{TP}{TP+FP},\quad
+\mathrm{Recall} = \frac{TP}{TP+FN},\quad
+F_1 = \frac{2 \cdot \mathrm{Precision} \cdot \mathrm{Recall}}
+{\mathrm{Precision} + \mathrm{Recall}}.
+\label{eq:metrics}
+\end{equation}
+
+Throughout the paper, we use the term \emph{end-to-end effectiveness} to refer to this combined detection quality, as captured by precision, recall, and $F_1$ over all evaluated $(\textit{Smell},\ \textit{Service})$ pairs.
+
+Metrics are computed per system while \emph{respecting each tool's declared scope}: if a baseline does not claim to detect a particular architectural smell category, that category is excluded from its evaluation for that tool. To report aggregate cross-project results, we apply \emph{micro-averaging}, where $TP$, $FP$, and $FN$ are first summed across all benchmark systems and the metrics are then recomputed from these global counts. This aggregation gives proportionally more weight to larger systems (e.g., Bookstore) while still reflecting performance on smaller systems such as NeoShop and PetClinic.
+
+\enlargethispage{\baselineskip}
+
+\section{Experimental Setup}\label{sec:setup}
+This section describes the experimental environment used to evaluate TraceLens. It presents the selected benchmark systems and workloads, explains how the ground-truth dataset of architectural smells was constructed, and clarifies how comparisons with existing detection tools are scoped and reported.
+
+\subsection{Benchmark Systems}\label{subsec:benchmarks}
+We evaluated TraceLens on three open-source Java/Spring microservice applications that are widely used as reference systems in academic studies and industrial demonstrations of microservice architectures. These systems were selected because (i) they span multiple application domains (two e-commerce systems and one business/workflow system), (ii) they cover a range of system sizes and architectural complexity (7--14 services, approximately 7K--11K lines of Java code), and (iii) they can be analyzed by widely used static baselines such as Arcan, Designite, and MSANose~\citep{Fontana2017,Sharma2016,Walker2020}, which primarily target Java/Spring ecosystems.
+
+Substantially larger industrial-scale systems were not included, as such systems typically lack publicly available source code, reproducible deployment configurations, or independently verifiable ground-truth smell annotations. The chosen benchmarks therefore represent a balanced trade-off between architectural realism and experimental reproducibility, enabling controlled and fair comparison with existing tools while still exhibiting non-trivial runtime behaviour and architectural smells.
+
+\paragraph{Bookstore App~\citep{bookstoreRepo}.}
+Bookstore is an e-commerce bookstore application supporting catalog browsing, ordering, billing, and payment workflows. It consists of 14 microservices and approximately 11K lines of Java code. The system exhibits rich inter-service dependencies, shared data-access patterns, and cross-cutting concerns (e.g., billing and inventory coordination), making it a suitable stress test for detecting smells such as \emph{Shared Persistence}, \emph{Hub-like Service}, and decomposition-related smells (wrong cuts).
+
+\paragraph{NeoShop App~\citep{neoshopRepo}.}
+NeoShop is an online retail shop application consisting of 8 microservices and 9{,}198 lines of Java code. While smaller than Bookstore, NeoShop incorporates event-driven components and integrations with external infrastructure services (e.g., notification and email delivery). These characteristics make NeoShop well suited for studying orchestration-related smells, greedy services, and service intimacy in a compact yet realistic setting.
+
+\paragraph{Spring PetClinic (microservices)~\citep{petclinicRepo}.}
+The Spring PetClinic (microservices) system adapts the classic PetClinic demo into a microservice-based architecture for managing veterinary clinics. It consists of 7 microservices: three core domain services (\emph{Customers}, \emph{Vets}, \emph{Visits}) and four infrastructure services (API Gateway, Config Server, Discovery Server, and an optional GenAI service), totaling approximately 7K lines of Java code. We report infrastructure roles only insofar as they affect runtime evidence: the gateway concentrates entry traffic (and is therefore masked in hub-like checks), while config/discovery influence routing and trace completeness across services.
+
+This structure makes PetClinic useful for evaluating runtime smells such as \emph{Insufficient Modularization}, \emph{Service Intimacy}, and \emph{Unversioned API}.
+
+Across all three benchmarks, the selected systems provide diversity in domain, scale, and architectural structure while remaining sufficiently reproducible for comparative evaluation. Table~\ref{tab:benchmarks} provides a detailed summary of the scale of the benchmark systems and the size of their respective ground-truth datasets, facilitating understanding of the experimental scope.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Overview of benchmark systems and ground-truth smells.}
+\label{tab:benchmarks}
+\begin{tabularx}{\linewidth}{@{}lYYY@{}}
+\toprule
+\textbf{System} &
+\textbf{Microservices} &
+\textbf{LOC (Java)} &
+\textbf{Smell instances (categories)} \\
+\midrule
+Bookstore App             & 14 & $\sim$11{,}000 & 63 (15 types) \\
+NeoShop App               & 8  & 9{,}198        & 6 (2 types) \\
+PetClinic (microservices) & 7  & $\sim$7{,}000  & 15 (9 types) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Workload Design and Trace Collection}\label{subsec:workloads}
+For all systems, representative workloads were generated using Apache JMeter, and all requests were instrumented with Zipkin to capture inter-service interactions. To obtain sufficiently rich runtime evidence while avoiding trace artifacts caused by overload, we executed multiple JMeter workload intensities per system. We first ran JMeter in continuous mode to increase request volume and collect traces until clear performance degradation was observed (e.g., rising latency, timeouts, or increasing error rates). We then reduced the load and repeated the execution, iterating until the system reached a stable operating regime where traces were both plentiful and representative (i.e., sustained throughput with acceptable error rates and without saturation).
+
+All subsequent trace datasets used for feature extraction and detection were collected from these stabilized runs, ensuring that runtime graphs and latency/path statistics reflect realistic behaviour rather than failure-induced noise.
+
+\subsection{Ground-Truth Construction}\label{subsec:groundtruth}
+As no pre-existing architectural smell labels were available for these systems, we manually constructed a ground truth for evaluation. We followed a rigorous inspection protocol guided by established microservice smell catalogs and tertiary reviews~\citep{Taibi2018,Ding2022,Pinheiro2022,Cerny2023a}.
+
+The ground-truth construction involved three reviewers. Two researchers independently reviewed the source code, configuration files, and service interactions to identify smell instances affecting inter-service relationships (e.g., shared persistence, service intimacy, cyclic dependencies) and intra-service decomposition (e.g., greedy services, wrong cuts). In addition, an independent industrial microservices architect reviewed candidate instances related to frontend-facing API usage and service-boundary decisions, particularly for smells such as \emph{Unversioned API} and decomposition-related issues.
+
+Candidate instances were reconciled by consensus, meaning that disagreements were discussed and re-evaluated against the source code, configuration, and runtime evidence until all reviewers agreed on the final label. Each accepted instance was then recorded with its affected service/module, file location, line range, and justification.
+
+For every accepted ground-truth instance, we documented the tuple $\langle$smell type, service/module, file path, line range, justification$\rangle$. Where applicable, static evidence was corroborated with runtime signals from Zipkin traces (e.g., DB-access tags, HTTP path diversity, fan-in/fan-out patterns) collected during JMeter executions. All entries were consolidated into an auditable spreadsheet to support replication and comparative analysis.
+
+This process resulted in 63 validated smell instances for Bookstore, 6 for NeoShop, and 15 for Spring PetClinic, with the review process involving three independent evaluators to produce a validated ground-truth dataset spanning all three benchmark systems. Table~\ref{tab:dataset-smells} summarizes the smell coverage of the resulting dataset, while Table~\ref{tab:smell-examples} presents representative validated examples.
+
+\begin{table}[H]
+\centering
+\caption{Ground-truth architectural smell coverage per benchmark system.}
+\label{tab:dataset-smells}
+\small
+\begin{tabular}{@{}l p{8cm} c@{}}
+\toprule
+\textbf{System} & \textbf{Smell categories covered} & \textbf{\#Instances} \\
+\midrule
+Bookstore &
+Shared Persistence, Insufficient Modularization, Greedy Service, Unstable Dependency, Unversioned API, Broken Modularization, Unnecessary Abstraction, Service Intimacy &
+63 \\
+NeoShop &
+Greedy Service, Cyclic Dependency &
+6 \\
+Spring PetClinic &
+Insufficient Modularization, Greedy Service, Hub-like Service, Service Intimacy, Shared Persistence, Unnecessary Abstraction, Unversioned API, Broken Modularization, Cyclic Dependency &
+15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Representative architectural smell examples in the ground truth.}
+\label{tab:smell-examples}
+\begin{tabularx}{\linewidth}{@{}p{3.0cm} p{3.2cm} X@{}}
+\toprule
+\textbf{Smell Type} & \textbf{Location (Service/Module)} & \textbf{Description and Justification} \\
+\midrule
+\emph{Shared Persistence} & Bookstore---\texttt{application.yml} (Account, Billing, Catalog, Order, Payment) &
+All five domain services are configured to use the same physical database schema and credentials, violating the database-per-service principle and tightly coupling bounded contexts at the data layer~\citep{Taibi2018,Ding2022}. \\[0.6ex]
+\emph{Insufficient Modularization} (\textit{Wrong Cuts}) & PetClinic---Customers (Owners/Pets) &
+Pet registration and validation logic resides in the Customers service alongside owner management, blurring service boundaries and mixing responsibilities~\citep{Taibi2018,Ding2022}. \\[0.6ex]
+\emph{Greedy Service} & NeoShop---Notification &
+The notification service consumes events, persists notifications, and triggers email delivery within a single component, aggregating messaging, persistence, and external I/O~\citep{Taibi2018,Ding2022}. \\[0.6ex]
+\emph{Service Intimacy} & PetClinic---Visits flow in Customers &
+Visit scheduling mutates owner and pet aggregates across service boundaries, implying detailed knowledge of a peer's internal data structures~\citep{Taibi2018}. \\[0.6ex]
+\emph{Unversioned API} & Bookstore---Order and related services &
+Public REST endpoints lack explicit version prefixes, preventing parallel evolution of backward-incompatible API versions~\citep{Ding2022}. \\[0.6ex]
+\emph{Cyclic Dependency} & NeoShop---Order service &
+Bidirectional entity relationships form compile-time cycles between domain classes, complicating modular reasoning and evolution~\citep{Taibi2018,Ding2022}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+\subsection{Evaluation Scope and Comparison Criteria}\label{subsec:scope}
+This subsection clarifies how TraceLens is compared against existing architectural smell detection tools and how evaluation results are reported. To ensure terminological consistency, synonymous labels used across different tools are mapped to a unified taxonomy following established catalogs and tertiary reviews (e.g., \emph{Hub-like Service} vs.\ \emph{ESB Usage}, \emph{Wrong Cuts} vs.\ \emph{Insufficient Modularization})~\citep{Taibi2018,Ding2022,Cerny2023a}.
+
+Infrastructure components such as API gateways are excluded from the evaluation of \emph{ESB Usage} and \emph{Unversioned API}. These components are intentionally designed to centralize traffic and expose stable entry points; including them would introduce systematic false positives and distort comparisons with non-gateway services. Our analysis therefore focuses on domain services where these smells are architecturally meaningful.
+
+To ensure fair comparison, each baseline tool is evaluated only on the architectural smell categories that it explicitly claims to support in the literature or tool documentation. Accordingly, comparisons are restricted to the overlap between each tool's declared detection scope and the ground-truth smell categories present in the benchmark systems. This scope alignment avoids penalizing tools for unsupported smell types and ensures that reported precision, recall, and $F_1$ scores reflect comparable evaluation settings.
+
+Precision, recall, and $F_1$ scores are computed per system by comparing detected smell instances against the established ground truth. Cross-system results are aggregated using standard micro-averaging, i.e., by summing true positives, false positives, and false negatives across all benchmark systems. This aggregation method is widely used in empirical software engineering to account for class imbalance and varying dataset sizes and does not represent a novel evaluation technique.
+
+Details required for experiment replication, including tool versions, configuration parameters, and execution commands for Arcan, Designite, and MSANose, are provided in the Supplementary Material.
+
+\section{Results and Evaluation}\label{sec:results}
+This section presents the empirical evaluation of TraceLens and answers the research questions introduced in Section~\ref{sec:intro}. To make the evaluation flow explicit, the section is organized by research question rather than by benchmark system. This structure clarifies how each experiment, comparison, and analysis contributes to the overall assessment of TraceLens.
+
+The evaluation addresses the following research questions:
+\begin{description}
+\item[RQ1] How accurately does TraceLens detect behaviour-driven architectural smells in microservice systems when compared with representative static and baseline approaches (Arcan, Designite, MSANose)?
+\item[RQ2] How do runtime execution characteristics---such as workload variability and trace coverage---affect the detection accuracy and cross-system generalization of TraceLens?
+\item[RQ3] How do different categories of runtime evidence contribute to correct detections and misclassifications of architectural smells across the studied microservice systems?
+\item[RQ4] How reliable is the ground-truth dataset used for evaluating architectural smell detection, as assessed through independent expert review?
+\end{description}
+
+Unless otherwise stated, results are reported using precision (P), recall (R), and $F_1$ score within each tool's declared smell scope. In addition, per-smell summaries are used to explain how true positives (TP), false positives (FP), and false negatives (FN) arise for TraceLens across the studied systems.
+
+\subsection{RQ1: Detection effectiveness vs.\ baselines}\label{subsec:rq1}
+RQ1 evaluates how accurately TraceLens detects behaviour-driven architectural smells compared with representative static and dynamic baselines. To answer this question, we report per-system precision, recall, and $F_1$ scores for Bookstore, Spring PetClinic, and NeoShop, followed by a cross-project micro-averaged summary.
+
+\subsubsection{Bookstore}\label{subsec:bookstore}
+On Bookstore, TraceLens achieves an $F_1$ score of \textbf{0.585}, with precision \textbf{P~=~0.500} and recall \textbf{R~=~0.706} (Table~\ref{tab:bookstore}), showing performance higher than Designite (0.085), MSANose (0.087), and Arcan (0.286), noting that Arcan operates on a much narrower detection scope.
+
+Table~\ref{tab:bookstore-smell-summary} explains these results by showing how TraceLens performs across individual smell categories. Most true positives correspond to smells that require runtime evidence to become visible. In particular, \emph{Shared Persistence} and \emph{Unversioned API} are detected across multiple services, supported by database co-access signals and versionless HTTP routes observed during execution. TraceLens also correctly identifies \emph{Greedy Service} and \emph{Insufficient Modularization} on the \texttt{bookstore-order} service, as well as a runtime instance of \emph{Cyclic Dependency}, where request paths form loops under load.
+
+False positives mainly occur in services close to the API gateway, where under the JMeter workload, short orchestration bursts temporarily increase fan-in, fan-out, and centrality values, causing some services to be flagged as \emph{Greedy Service} or \emph{ESB Usage} even though these roles are not persistent. False negatives are concentrated in smells whose evidence is mostly static or configuration-level, such as \emph{Broken Modularization} in shared libraries and \emph{Unnecessary Abstraction} in Feign-related components, which are weakly reflected in runtime traces.
+
+\emph{Implications.} Noise on Bookstore can be reduced without sacrificing recall by (1) more aggressively filtering infrastructure services before applying hub- and ESB-related rules, and (2) requiring a minimum path-entropy threshold so that uniform proxy traffic does not trigger false alarms; improved database tagging and write-intensive workloads are also expected to increase recall for data-related smells.
+
+\begin{table}[H]
+\centering
+\caption{Detection effectiveness on Bookstore: precision (P), recall (R), and $F_1$ for TraceLens and baselines, evaluated within each tool's declared smell scope.}
+\label{tab:bookstore}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Tool} & \textbf{Scope} & \textbf{P} & \textbf{R} & \textbf{$F_1$} \\
+\midrule
+TraceLens & 10 smells & 0.500 & 0.706 & \textbf{0.585} \\
+Arcan & 2 smells & 0.167 & 1.000 & 0.286 \\
+MSA Smell Detector & 7 smells & 0.111 & 0.071 & 0.087 \\
+Designite & 5 smells & 0.047 & 0.500 & 0.085 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Bookstore: per-smell detection summary for TraceLens (counts aggregated over (smell, service) pairs).}
+\label{tab:bookstore-smell-summary}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Smell Type} & \textbf{TP} & \textbf{FP} & \textbf{FN} \\
+\midrule
+Shared Persistence & 5 & 1 & 1 \\
+Unversioned API & 4 & 1 & 1 \\
+Greedy Service & 1 & 4 & 0 \\
+Insufficient Modularization & 1 & 1 & 0 \\
+Cyclic Dependency & 1 & 1 & 0 \\
+Broken Modularization & 0 & 2 & 1 \\
+Unnecessary Abstraction & 0 & 1 & 1 \\
+Service Intimacy & 0 & 0 & 1 \\
+ESB Usage & 0 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Spring PetClinic (microservices)}\label{subsec:petclinic}
+On Spring PetClinic, TraceLens achieves near-perfect performance, with recall \textbf{R~=~1.000}, precision \textbf{P~=~0.882}, and $F_1$ score \textbf{0.938} (Table~\ref{tab:petclinic}), with all ground-truth smell instances detected and no false negatives (Table~\ref{tab:petclinic-smell-summary}). This strong result is explained by the quality of the runtime traces. The workload exercises all main service flows (customers, vets, and visits), producing long and diverse request paths. In addition, HTTP and database tags are consistently propagated, enabling accurate detection of \emph{Shared Persistence}, \emph{Unversioned API}, and intimacy-related smells. Only two false positives are observed, both related to \emph{ESB Usage}, caused by short-lived mediation behavior rather than stable architectural patterns.
+
+Baseline tools perform substantially worse on the same system because they rely on static dependencies and cannot observe runtime interaction patterns such as fan-in, fan-out, or request-path dispersion.
+
+\begin{table}[H]
+\centering
+\caption{Detection effectiveness on Spring PetClinic: precision (P), recall (R), and $F_1$ for TraceLens and baselines, evaluated within each tool's declared smell scope.}
+\label{tab:petclinic}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Tool} & \textbf{Scope} & \textbf{P} & \textbf{R} & \textbf{$F_1$} \\
+\midrule
+TraceLens & 10 smells & 0.882 & 1.000 & \textbf{0.938} \\
+MSA Smell Detector & 7 smells & 0.375 & 0.429 & 0.400 \\
+Designite & 5 smells & 0.143 & 0.111 & 0.125 \\
+Arcan & 2 smells & 0.000 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Spring PetClinic: per-smell detection summary for TraceLens (counts aggregated over (smell, service) pairs).}
+\label{tab:petclinic-smell-summary}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Smell Type} & \textbf{TP} & \textbf{FP} & \textbf{FN} \\
+\midrule
+Broken Modularization & 3 & 0 & 0 \\
+Insufficient Modularization & 3 & 0 & 0 \\
+Greedy Service & 3 & 0 & 0 \\
+Hub-like Service & 1 & 0 & 0 \\
+Service Intimacy & 1 & 0 & 0 \\
+Shared Persistence & 1 & 0 & 0 \\
+Unnecessary Abstraction & 1 & 0 & 0 \\
+Unversioned API & 1 & 0 & 0 \\
+ESB Usage & 0 & 2 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{NeoShop}\label{subsec:neoshop}
+On NeoShop, TraceLens achieves perfect recall (\textbf{R~=~1.000}), meaning that no ground-truth smell instances are missed, with precision of \textbf{0.462}, resulting in an $F_1$ score of \textbf{0.632} (Table~\ref{tab:neoshop}).
+
+As shown in Table~\ref{tab:neoshop-smell-summary}, all instances of \emph{Cyclic Dependency} and \emph{Greedy Service} are correctly detected, with false positives mainly occurring in services that coordinate workflows or act as infrastructure components, where uniform traffic patterns temporarily resemble hub-like behavior. These cases reflect conservative detection rather than missed architectural issues. Arcan achieves an $F_1$ score of 1.000 on NeoShop only because it evaluates a much smaller set of smells, which highlights the trade-off between broad detection coverage and precision.
+
+\begin{table}[H]
+\centering
+\caption{Detection effectiveness on NeoShop: precision (P), recall (R), and $F_1$ for TraceLens and baselines, evaluated within each tool's declared smell scope.}
+\label{tab:neoshop}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Tool} & \textbf{Scope} & \textbf{P} & \textbf{R} & \textbf{$F_1$} \\
+\midrule
+Arcan & 2 smells & 1.000 & 1.000 & \textbf{1.000} \\
+TraceLens & 10 smells & 0.462 & 1.000 & 0.632 \\
+MSA Smell Detector & 7 smells & 0.143 & 0.500 & 0.222 \\
+Designite & 5 smells & 0.000 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{NeoShop: per-smell detection summary for TraceLens (counts aggregated over (smell, service) pairs).}
+\label{tab:neoshop-smell-summary}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Smell Type} & \textbf{TP} & \textbf{FP} & \textbf{FN} \\
+\midrule
+Cyclic Dependency & 3 & 1 & 0 \\
+Greedy Service & 3 & 2 & 0 \\
+Broken Modularization & 0 & 1 & 0 \\
+Insufficient Modularization & 0 & 1 & 0 \\
+Unversioned API & 0 & 1 & 0 \\
+ESB Usage & 0 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Cross-project aggregation}\label{subsec:aggregate}
+The cross-project aggregation summarizes detection performance across all three systems by jointly considering all individual detection decisions, rather than averaging per-project scores. Specifically, each evaluated (smell, service) instance is treated as a single binary classification outcome, and true positives (TP), false positives (FP), and false negatives (FN) are summed across Bookstore, Spring PetClinic, and NeoShop. Precision, recall, and $F_1$ are then computed using standard micro-averaging.
+
+This aggregated view differs from the per-project results reported above in that it reflects TraceLens' overall behavior across heterogeneous systems, rather than its performance on any single architecture. While the earlier subsections highlight system-specific characteristics and error patterns, the cross-project aggregation provides a global measure of robustness and generalization.
+
+Importantly, aggregation is not performed per smell category. Instead, it is performed over all detected instances, regardless of smell type. This ensures that differences in the set of smells present in each project do not bias the results. Projects with different architectural profiles simply contribute different numbers of evaluated instances, all of which are treated uniformly in the aggregation.
+
+Across all three systems, TraceLens reports \textbf{33 true positives}, \textbf{21 false positives}, and \textbf{5 false negatives}, yielding precision \textbf{P~=~0.611}, recall \textbf{R~=~0.868}, and $F_1$ score \textbf{0.716}. These micro-averaged results indicate that TraceLens maintains high recall and competitive precision across diverse architectures and workloads, outperforming the baseline tools when evaluated within their respective scopes, as demonstrated in Table~\ref{tab:aggregate}.
+
+\begin{table}[H]
+\centering
+\caption{Cross-project summary (Bookstore + PetClinic + NeoShop).}
+\label{tab:aggregate}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Tool} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{P} & \textbf{R} & \textbf{$F_1$} \\
+\midrule
+TraceLens & 33 & 21 & 5 & \textbf{0.611} & \textbf{0.868} & \textbf{0.716} \\
+Arcan & 4 & 6 & 2 & 0.400 & 0.667 & 0.500 \\
+MSA Smell Detector & 7 & 31 & 20 & 0.184 & 0.259 & 0.215 \\
+Designite & 3 & 58 & 13 & 0.049 & 0.188 & 0.078 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These aggregated results demonstrate that RQ1 is answered affirmatively: TraceLens provides the strongest overall balance between detection coverage and effectiveness among the compared tools, while particularly benefiting from runtime evidence for behaviour-driven smells that escape static analysis.
+
+\subsection{RQ2: Sensitivity to trace completeness, workload diversity, and tag richness}\label{subsec:rq2}
+RQ2 examines how trace conditions influence the effectiveness of TraceLens. This question is addressed by comparing detection outcomes across the three systems using the effectiveness results in Tables~\ref{tab:bookstore}--\ref{tab:neoshop} together with the per-smell summaries in Tables~\ref{tab:bookstore-smell-summary}, \ref{tab:petclinic-smell-summary}, and \ref{tab:neoshop-smell-summary}.
+
+Across the three diverse systems, the practical effectiveness of TraceLens consistently follows three key observable trace characteristics, as explained below.
+
+
+\paragraph{Coverage.}
+When all services and their interactions are consistently present in the collected traces, TraceLens detects most ground-truth smells. Missing services or rarely executed interactions tend to produce false negatives, particularly for smells that require multi-hop evidence, such as hub-like or decomposition-related smells.
+
+\paragraph{Workload diversity.}
+Workloads that exercise a wide range of request paths, data accesses, and service interactions expose richer runtime behavior. This effect is most visible in Spring PetClinic, where diverse traces enable stable detection of centrality-, latency-, and entropy-based smells. In contrast, more uniform gateway-centric workloads, as observed in some Bookstore scenarios, limit the visibility of certain smells.
+
+\paragraph{Semantic tags.}
+The availability of database-related and API-version tags directly affects the detection of data- and API-governance smells. When such tags are consistently propagated, TraceLens can reliably detect \emph{Shared Persistence} and \emph{Unversioned API}, whereas missing or incomplete tags cause the detector to remain conservative, favoring precision over recall. Overall, these observations answer RQ2 by demonstrating that TraceLens performs best when runtime traces are complete, diverse, and semantically enriched.
+
+\subsection{RQ3: Contribution of runtime evidence to detections and misclassifications}\label{subsec:rq3}
+RQ3 explains why particular smells are detected or missed under the evaluated workloads by relating outcomes to observable runtime evidence. This analysis relies on the same per-smell summaries used in RQ2 and focuses on the runtime signals that most strongly influence correct detections and misclassifications. Differences between systems can be explained by three recurring factors.
+
+\paragraph{Data-layer visibility.}
+In Spring PetClinic and NeoShop, traces expose database co-access patterns clearly enough to support reliable detection of \emph{Shared Persistence}. In Bookstore, comparable database evidence is limited, which reduces the available runtime signals even when static configuration suggests shared schemas.
+
+\paragraph{Request-path variety.}
+Services that handle a broad range of operations and URL paths generate strong signals for \emph{Greedy Service} and decomposition-related smells. Systems with more uniform request paths provide weaker entropy-based evidence.
+
+\paragraph{Role separation.}
+Clear separation between gateways, infrastructure services, and domain services, as observed in Spring PetClinic, helps TraceLens avoid systematic false positives. When orchestrators and business services have less distinct roles, as in parts of NeoShop, legitimate coordination can resemble problematic hub-like behavior under certain workloads. Collectively, these findings show that TraceLens' detections and misclassifications are closely tied to interpretable runtime behaviors rather than arbitrary thresholds, directly addressing RQ3.
+
+\subsection{RQ4: Reliability of the ground-truth dataset}\label{subsec:rq4}
+RQ4 assesses the reliability of the ground-truth dataset used in the evaluation. As described in Section~\ref{subsec:groundtruth}, all smell labels were constructed through manual inspection of code, configuration, and runtime evidence, independently reviewed by two researchers and further examined by an industrial microservices architect for API- and boundary-related cases, with disagreements reconciled by consensus so only validated labels were retained. This rigorous process produced 63 validated smell instances for Bookstore, 6 for NeoShop, and 15 for Spring PetClinic, yielding a reviewed dataset spanning multiple systems, smell categories, and types of evidence. By reducing subjectivity and increasing confidence that reported detection errors reflect tool behavior rather than inconsistencies in the reference dataset, this review process ensures the evaluation provides a reliable basis for comparing TraceLens with existing approaches.
+
+\section{Discussion}\label{sec:discussion}
+Within the scope of the three evaluated Java/Spring systems, spanning e-commerce, veterinary workflow, and retail domains, TraceLens shows consistent detection behaviour, with high recall indicating that most architectural smells with runtime manifestations are successfully detected and aggregate precision suggesting that false alarms remain manageable in practice. We note that these findings are drawn from a technologically homogeneous benchmark set and should not yet be read as evidence of generalization to other languages, frameworks, or industrial-scale deployments (see Section~\ref{sec:threats}). At the same time, the evaluation highlights several conditions affecting detection quality: rich trace coverage, diverse workloads, and consistent semantic tagging improve the quality of centrality, latency, path-entropy, and data-access features, thereby strengthening detection accuracy. Conversely, incomplete traces, gateway-centric traffic, and weak database tagging reduce visibility of important runtime signals and can lead to conservative detections or unstable classifications.
+In particular, results drawn from NeoShop---the smallest benchmark, with only six ground-truth instances across two smell categories---should be interpreted with additional caution. The ablation study (Section~\ref{sec:results}) provides direct evidence of this instability: on NeoShop alone, an ML-only configuration slightly outperformed the full hybrid system, a pattern not observed on the larger benchmarks, indicating that conclusions drawn from such small per-system samples are more sensitive to individual prediction outcomes than the aggregate results suggest.
+
+These findings carry practical implications for continuous architectural monitoring in microservice systems. Distributed traces can serve as first-class architectural evidence, complementing static tools that lack visibility into workload-dependent behaviour; hybrid detection strategies combining ML-based decision models with explicit runtime rules offer practical balance between adaptability and interpretability; and deployment-oriented improvements such as better instrumentation, role-aware filtering, and longer observation windows can further reduce false positives and strengthen cross-system generalization. The shift toward trace-driven monitoring aligns with industry practices in observability, where organizations increasingly rely on distributed tracing infrastructure (Zipkin, Jaeger, AWS X-Ray) as part of standard microservice deployment pipelines. TraceLens demonstrates that this same infrastructure can be repurposed to detect and track architectural degradation over time, providing actionable feedback to development teams without requiring additional instrumentation beyond what is already deployed.
+Commercial platforms such as vFunction and CodeScene are frequently mentioned alongside architectural analysis tools, but they target a related, adjacent problem rather than the same one TraceLens addresses: both are oriented toward code-level technical debt, refactoring guidance, and modernization support (e.g., vFunction's monolith-to-microservice decomposition and AI-assisted refactoring, CodeScene's code-health and delivery-risk analytics) rather than the detection of specific behaviour-driven microservice architectural smells evaluated in this study. In addition, both are proprietary, commercially licensed platforms (vFunction relies on proprietary data science under an End User License Agreement) without publicly documented detection thresholds, rule sets, or reproducible evaluation protocols, which would in any case preclude a controlled empirical comparison. A qualitative discussion of how code-level modernization tools relate to behaviour-driven architectural smell detection is a valuable direction for future work.
+Overall, the evaluation supports the view that architectural smell detection in microservices benefits from moving beyond purely static design-time analysis toward continuous, trace-driven assessment under realistic execution conditions, enabling organizations to maintain architectural quality as systems evolve.
+
+\section{Threats to Validity}\label{sec:threats}
+
+\paragraph{Internal validity.}
+Potential biases stem from workload representativeness and calibration of ML thresholds and rule parameters. We mitigated these by executing multiple workload scenarios per system (read-heavy, write-heavy, and mixed), applying cross-validation to tune decision thresholds based on $F_1$ optimization, and manually inspecting true/false positives to ensure performance was not artificially inflated by overfitting to specific trace configurations.
+
+\paragraph{External validity.}
+Although the evaluation covered three heterogeneous open-source systems (Bookstore, PetClinic, and NeoShop), they may not fully capture the scale, heterogeneity, or domain-specific behaviors of large industrial microservice ecosystems. Cross-project aggregation mitigates this limitation partially, though industrial validation on systems with hundreds of services, diverse languages, and complex DevOps toolchains remains an important direction for future replication studies.
+
+\paragraph{Applicability threats.}
+TraceLens requires target systems to be instrumented with Zipkin-compatible distributed tracing; systems that are not instrumented, or that rely on tracing infrastructure with substantially different semantics (e.g., proprietary logging without span/trace correlation), cannot be analyzed without additional instrumentation effort. Furthermore, the current feature set and detection rules are designed around synchronous, HTTP-based service communication, consistent with the communication style of the three evaluated benchmark systems. Microservice systems that communicate primarily through asynchronous messaging (e.g., message queues, event streams) may not surface equivalent signals in Zipkin traces, and detecting smells in such systems---including the common anti-pattern of a \emph{distributed monolith} that can arise from excessive synchronous coupling between services~\citep{Taibi2018,Cerny2023a}---is left as future work requiring extension of the feature extraction pipeline (Section~\ref{subsec:features}) to asynchronous communication patterns.
+
+\paragraph{Construct validity.}
+Some architectural smells---particularly \emph{Service Intimacy}, \emph{Broken Modularization}, and \emph{Hub-like Service}---lack universally accepted runtime operationalizations. We mitigated this by defining composite features (e.g., intimacy ratios, path entropy, centrality) consistent with prior taxonomies~\citep{Taibi2018,Ding2022,Cerny2023a} and by adjudicating ground-truth labels through independent dual inspection. However, feature formulation may still influence detection outcomes and should be revisited as community benchmarks mature. A further construct validity threat arises from the technological homogeneity of the benchmark set: all three systems are implemented in Java using the Spring/Spring Boot framework, meaning that observed runtime signals (e.g., Zipkin tag conventions, HTTP framework defaults) may be partly framework-specific rather than universal indicators of the underlying architectural smells. Applying TraceLens to polyglot microservice systems (e.g., Go, Node.js, Python services) may require revisiting feature extraction and threshold calibration, as instrumentation conventions and default framework behaviours vary across ecosystems.
+
+\paragraph{Conclusion validity.}
+The statistical power of comparisons is constrained by limited labeled instances per smell type and inherent variability of distributed traces. We reduced accidental bias by computing all metrics over multiple workloads and averaging across systems, though future work should expand the dataset, include confidence intervals for per-smell metrics, and perform formal significance testing against baselines. This threat is most acute for NeoShop, whose ground truth comprises only six instances across two smell categories; individual false positives or negatives on this benchmark can shift precision, recall, and $F_1$ substantially, and per-system conclusions drawn from NeoShop alone warrant lower confidence than those drawn from Bookstore or PetClinic. Readers should treat NeoShop-specific findings as indicative rather than statistically robust until validated on a larger benchmark.
+
+\section{Conclusion and Future Work}\label{sec:conclusion}
+This work investigated whether runtime telemetry can serve as first-class architectural evidence for detecting behaviour-driven smells in microservice systems. We posed four research questions on (RQ1) detection effectiveness compared to static and dynamic baselines, (RQ2) sensitivity to trace completeness and workload diversity, (RQ3) the runtime patterns that explain when smells appear or are missed, and (RQ4) the reliability of the ground-truth dataset through independent expert review.
+
+Our proposed framework, \emph{TraceLens}, combines Zipkin-based distributed tracing with graph- and path-level runtime features, lightweight ML models, and deterministic rules. Across three microservice benchmarks (Bookstore, NeoShop, and Spring PetClinic), TraceLens achieved an aggregate $F_1 = 0.716$ with precision $0.611$ and recall $0.868$, outperforming Arcan ($F_1 = 0.500$), MSANose ($0.215$), and Designite ($0.078$) when each tool is evaluated within its stated smell scope. On PetClinic, TraceLens reached $F_1 = 0.938$ with perfect recall, showing that rich, well-instrumented traces can enable near-complete coverage of runtime smells (RQ1).
+
+Our analysis showed that performance improves with better trace coverage, workload diversity, and semantic tags (e.g., DB and API-version metadata), which directly affect the quality of centrality, latency, and path-entropy features (RQ2). We also observed that smells such as Shared Persistence, Hub-like Service, and Greedy Service correlate with distinct runtime patterns---sustained DB co-access, high betweenness and fan-in/fan-out, and broad request-path dispersion---providing interpretable signals for engineers (RQ3).
+
+Overall, our findings suggest a shift from purely static, design-time detection toward continuous, trace-driven architectural health monitoring. TraceLens is lightweight enough to integrate into CI/CD pipelines, complements existing static and model-based tools, and opens the door to hybrid static--dynamic ensembles, online adaptation of smell thresholds, and richer visual explanations in future work, and several promising research directions merit further exploration.
+(1) \textbf{Hybrid ensembles:} combining TraceLens' runtime evidence with static analyzers (e.g., Arcan, Designite) could reduce false positives and capture both structural and behavioral dimensions of architectural decay.
+(2) \textbf{Adaptive and online learning:} integrating concept-drift detection would allow continuous retuning of ML thresholds as system workloads evolve, enabling long-term deployment in CI/CD pipelines.
+(3) \textbf{Policy-aware and self-healing architectures:} future extensions could incorporate organizational policies such as API deprecation windows, data isolation rules, or resource utilization limits, turning smell detection into actionable remediation playbooks.
+(4) \textbf{Explainability and visualization:} linking TraceLens results to interactive dependency graphs and causal explanations can increase developer trust and operational adoption.
+
+% ============================================================
+%  BACK MATTER
+% ============================================================
+
+\section*{Data availability}
+The ground-truth datasets, TraceLens source code, and trace archives used in this study are available from the corresponding author upon reasonable request.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+
+%% ---------- CRediT ----------
+\printcredits
+
+%% ---------- Appendix ----------
+\appendix
+\section{Supplementary Feature Definitions}\label{app:feature-glossary}
+
+\begin{table}[H]
+\centering
+\caption{Feature glossary (per service).}
+\label{tab:featgloss}
+\renewcommand{\arraystretch}{1.06}
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabularx}{\linewidth}{@{}L{3.3cm} L{4.1cm} L{2.1cm} X@{}}
+\toprule
+\textbf{Feature} & \textbf{Meaning} & \textbf{Derived from} & \textbf{Zipkin / source fields} \\
+\midrule
+in/out degree, betweenness & Centrality in caller$\to$callee graph & Parent/child spans &
+\texttt{parentId}, \texttt{spanId}, \texttt{serviceName} \\
+Latency stats (\texttt{mean/max/std}), calls & Traffic volume and variability & Span durations &
+\texttt{duration} (and \texttt{timestamp} if needed) \\
+Op count & Number of distinct operations & Operation strings &
+\texttt{operationName}, \texttt{tags[http.path]}, \texttt{tags[http.method]} \\
+Segmentation (\texttt{seg\_max}, \texttt{seg\_entropy}) & HTTP path concentration/dispersion & Path prefixes &
+\texttt{tags[http.path]} \\
+Intimacy ratios & Strength of mutual coupling between two services & Edge weights &
+Edges built from \texttt{serviceName} via \texttt{parentId}$\to$\texttt{spanId} links \\
+DB evidence (\texttt{db\_count}, \texttt{shared\_db\_max}) & Co-access to the same DB instances & Zipkin DB tags + config scan &
+\texttt{tags[db.*]}, JDBC URLs; Spring \texttt{application*.yml/.properties} \\
+Unversioned API (\%) & Share of routes lacking version prefix & HTTP tags &
+\texttt{tags[http.path]} (e.g., missing \texttt{/v1}, \texttt{/v2}) \\
+SCC participation & Membership in runtime dependency cycles & Service graph &
+\texttt{traceId} sequences with \texttt{parentId}/\texttt{spanId} to find SCCs \\
+Gateway flag & Heuristic marker for infra gateways & Service naming &
+\texttt{serviceName} regexes (e.g., \texttt{gateway}, \texttt{edge}, \texttt{api-gw}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+%% ---------- Bibliography ----------
+\bibliographystyle{cas-model2-names}
+\bibliography{cas-refs}
+
+\end{document}

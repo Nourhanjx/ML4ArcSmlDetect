@@ -1,0 +1,25 @@
+ArchitecturalSmell,AffectedModule_Service
+Insufficient Modularization,bookstore-billing
+Insufficient Modularization,bookstore-order
+Greedy Service,bookstore-account
+Greedy Service,bookstore-billing
+Greedy Service,bookstore-catalog
+Greedy Service,bookstore-order
+Greedy Service,bookstore-payment
+Shared Persistency,bookstore-account
+Shared Persistency,bookstore-api-gateway
+Shared Persistency,bookstore-billing
+Shared Persistency,bookstore-catalog
+Shared Persistency,bookstore-order
+Shared Persistency,bookstore-payment
+Unnecessary Abstraction,bookstore-catalog
+Unversioned API,bookstore-api-gateway
+Unversioned API,bookstore-billing
+Unversioned API,bookstore-catalog
+Unversioned API,bookstore-order
+Unversioned API,bookstore-payment
+ESB Usage,bookstore-api-gateway
+Broken Modularization,bookstore-billing
+Broken Modularization,bookstore-order
+Cyclic Dependency,bookstore-order
+Cyclic Dependency,bookstore-payment

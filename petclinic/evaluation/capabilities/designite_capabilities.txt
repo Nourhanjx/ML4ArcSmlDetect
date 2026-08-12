@@ -1,0 +1,5 @@
+Broken Modularization
+Cyclic Dependency
+Hub-like Services
+Insufficient Modularization
+Unnecessary Abstraction

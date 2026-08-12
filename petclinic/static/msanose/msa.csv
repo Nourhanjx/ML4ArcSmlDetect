@@ -1,0 +1,10 @@
+
+ArchitecturalSmell,AffectedModule_Service
+Greedy Service,config-server
+Greedy Service,discovery-server
+Greedy Service,genai-service
+Greedy Service,admin-server
+Greedy Service,vets-service
+Greedy Service,api-gateway
+Greedy Service,customers-service
+Greedy Service,visits-service

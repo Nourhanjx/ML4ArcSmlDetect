@@ -1,0 +1,10 @@
+ArchitecturalSmell,AffectedModule_Service
+Greedy Service,bookstore-commons
+Greedy Service,bookstore-catalog-service
+Greedy Service,bookstore-feign
+Greedy Service,bookstore-billing-service
+Greedy Service,bookstore-account-service
+Greedy Service,bookstore-eureka-discovery-service
+Greedy Service,bookstore-order-service
+Greedy Service,bookstore-payment-service
+Greedy Service,bookstore-api-gateway-service

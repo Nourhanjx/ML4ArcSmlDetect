@@ -1,0 +1,4 @@
+set,smell,service
+TP,cyclic dependency,order
+TP,cyclic dependency,payment
+TP,cyclic dependency,product

@@ -1,0 +1,5 @@
+Project,Scope,TP,FP,FN,Precision,Recall,F1,Support(GT_scoped)
+Dynamic,11 smells,12,12,5,0.5,0.706,0.585,17
+Arcan,2 smells,1,5,0,0.167,1.0,0.286,1
+MSA,7 smells,1,8,13,0.111,0.071,0.087,14
+Designite,5 smells,2,41,2,0.047,0.5,0.085,4

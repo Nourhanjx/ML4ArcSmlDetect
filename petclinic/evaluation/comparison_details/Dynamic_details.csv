@@ -1,0 +1,18 @@
+set,smell,service
+TP,broken modularization,spring-petclinic-customers
+TP,broken modularization,spring-petclinic-vets
+TP,broken modularization,spring-petclinic-visits
+TP,cyclic dependency,spring-petclinic-visits
+TP,greedy service,spring-petclinic-customers
+TP,greedy service,spring-petclinic-vets
+TP,greedy service,spring-petclinic-visits
+TP,hub-like services,spring-petclinic-visits
+TP,insufficient modularization,spring-petclinic-customers
+TP,insufficient modularization,spring-petclinic-vets
+TP,insufficient modularization,spring-petclinic-visits
+TP,service intimacy,spring-petclinic-visits
+TP,shared persistency,spring-petclinic-visits
+TP,unnecessary abstraction,spring-petclinic-customers
+TP,unversioned api,spring-petclinic-customers
+FP,esb usage,spring-petclinic-api-gateway
+FP,esb usage,spring-petclinic-visits
