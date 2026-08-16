@@ -1,10 +1,13 @@
 set,smell,service
 TP,broken modularization,bookstore-order
+TP,cyclic dependency,bookstore-account
 TP,greedy service,bookstore-account
 TP,greedy service,bookstore-billing
 TP,greedy service,bookstore-catalog
 TP,greedy service,bookstore-order
 TP,greedy service,bookstore-payment
+TP,hub-like services,bookstore-order
+TP,insufficient modularization,bookstore-catalog
 TP,insufficient modularization,bookstore-order
 TP,shared persistency,bookstore-account
 TP,shared persistency,bookstore-billing
@@ -12,6 +15,7 @@ TP,shared persistency,bookstore-catalog
 TP,shared persistency,bookstore-order
 TP,shared persistency,bookstore-payment
 TP,unnecessary abstraction,bookstore-catalog
+TP,unversioned api,bookstore-account
 TP,unversioned api,bookstore-api-gateway
 TP,unversioned api,bookstore-billing
 TP,unversioned api,bookstore-catalog
@@ -21,12 +25,13 @@ FP,broken modularization,bookstore-billing
 FP,cyclic dependency,bookstore-order
 FP,cyclic dependency,bookstore-payment
 FP,esb usage,bookstore-api-gateway
+FP,esb usage,bookstore-order
 FP,insufficient modularization,bookstore-billing
+FP,service intimacy,bookstore-account
 FP,shared persistency,bookstore-api-gateway
 FN,broken modularization,bookstore-account
 FN,broken modularization,bookstore-commons
 FN,broken modularization,bookstore-payment
-FN,cyclic dependency,bookstore-account
 FN,cyclic dependency,bookstore-api-gateway
 FN,cyclic dependency,bookstore-billing
 FN,cyclic dependency,bookstore-catalog
@@ -34,10 +39,8 @@ FN,cyclic dependency,bookstore-feign
 FN,greedy service,bookstore-api-gateway
 FN,hub-like services,bookstore-account
 FN,hub-like services,bookstore-feign
-FN,hub-like services,bookstore-order
 FN,hub-like services,bookstore-payment
 FN,insufficient modularization,bookstore-api-gateway
-FN,insufficient modularization,bookstore-catalog
 FN,insufficient modularization,bookstore-feign
 FN,service intimacy,bookstore-feign
 FN,service intimacy,bookstore-order
@@ -48,5 +51,4 @@ FN,unnecessary abstraction,bookstore-billing
 FN,unnecessary abstraction,bookstore-feign
 FN,unnecessary abstraction,bookstore-order
 FN,unnecessary abstraction,bookstore-payment
-FN,unversioned api,bookstore-account
 FN,unversioned api,bookstore-feign
