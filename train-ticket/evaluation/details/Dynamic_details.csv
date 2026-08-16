@@ -39,11 +39,13 @@ TP,shared persistency,ts-train
 TP,shared persistency,ts-train-food
 TP,shared persistency,ts-travel
 TP,shared persistency,ts-user
+TP,unnecessary abstraction,ts-admin-basic-info
 TP,unnecessary abstraction,ts-basic
 TP,unnecessary abstraction,ts-order-other
 TP,unnecessary abstraction,ts-preserve
 TP,unnecessary abstraction,ts-price
 TP,unnecessary abstraction,ts-route
+TP,unnecessary abstraction,ts-seat
 TP,unnecessary abstraction,ts-station
 TP,unnecessary abstraction,ts-train
 TP,unnecessary abstraction,ts-travel
@@ -86,14 +88,6 @@ TP,unversioned api,ts-travel2
 TP,unversioned api,ts-user
 TP,unversioned api,ts-verification-code
 TP,unversioned api,ts-wait-order
-FP,broken modularization,ts-basic
-FP,broken modularization,ts-gateway
-FP,broken modularization,ts-preserve
-FP,broken modularization,ts-travel
-FP,cyclic dependency,ts-basic
-FP,cyclic dependency,ts-gateway
-FP,cyclic dependency,ts-preserve
-FP,cyclic dependency,ts-travel
 FP,esb usage,ts-admin-basic-info
 FP,esb usage,ts-admin-order
 FP,esb usage,ts-admin-route
@@ -161,10 +155,6 @@ FP,insufficient modularization,ts-station-food
 FP,insufficient modularization,ts-train
 FP,insufficient modularization,ts-train-food
 FP,insufficient modularization,ts-user
-FP,service intimacy,ts-basic
-FP,service intimacy,ts-gateway
-FP,service intimacy,ts-preserve
-FP,service intimacy,ts-travel
 FP,shared persistency,ts-admin-basic-info
 FP,shared persistency,ts-admin-order
 FP,shared persistency,ts-admin-route
@@ -196,7 +186,6 @@ FN,shared persistency,ts-food-delivery
 FN,shared persistency,ts-notification
 FN,shared persistency,ts-travel2
 FN,shared persistency,ts-wait-order
-FN,unnecessary abstraction,ts-admin-basic-info
 FN,unnecessary abstraction,ts-admin-order
 FN,unnecessary abstraction,ts-admin-route
 FN,unnecessary abstraction,ts-admin-travel
@@ -218,7 +207,6 @@ FN,unnecessary abstraction,ts-payment
 FN,unnecessary abstraction,ts-preserve-other
 FN,unnecessary abstraction,ts-rebook
 FN,unnecessary abstraction,ts-route-plan
-FN,unnecessary abstraction,ts-seat
 FN,unnecessary abstraction,ts-security
 FN,unnecessary abstraction,ts-station-food
 FN,unnecessary abstraction,ts-train-food

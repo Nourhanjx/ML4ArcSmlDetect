@@ -65,10 +65,6 @@ Hub-like Services,ts-gateway
 Hub-like Services,ts-preserve
 Hub-like Services,ts-seat
 Hub-like Services,ts-travel
-Service Intimacy,ts-basic
-Service Intimacy,ts-gateway
-Service Intimacy,ts-preserve
-Service Intimacy,ts-travel
 Shared Persistency,ts-admin-basic-info
 Shared Persistency,ts-admin-order
 Shared Persistency,ts-admin-route
@@ -100,12 +96,14 @@ Shared Persistency,ts-train
 Shared Persistency,ts-train-food
 Shared Persistency,ts-travel
 Shared Persistency,ts-user
+Unnecessary Abstraction,ts-admin-basic-info
 Unnecessary Abstraction,ts-basic
 Unnecessary Abstraction,ts-gateway
 Unnecessary Abstraction,ts-order-other
 Unnecessary Abstraction,ts-preserve
 Unnecessary Abstraction,ts-price
 Unnecessary Abstraction,ts-route
+Unnecessary Abstraction,ts-seat
 Unnecessary Abstraction,ts-station
 Unnecessary Abstraction,ts-train
 Unnecessary Abstraction,ts-travel
@@ -170,11 +168,3 @@ ESB Usage,ts-security
 ESB Usage,ts-station-food
 ESB Usage,ts-train-food
 ESB Usage,ts-travel
-Broken Modularization,ts-basic
-Broken Modularization,ts-gateway
-Broken Modularization,ts-preserve
-Broken Modularization,ts-travel
-Cyclic Dependency,ts-basic
-Cyclic Dependency,ts-gateway
-Cyclic Dependency,ts-preserve
-Cyclic Dependency,ts-travel

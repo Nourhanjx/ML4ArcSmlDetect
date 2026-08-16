@@ -1,11 +1,18 @@
-ArchitecturalSmell,TP,FP,FN
-Broken Modularization,0,4,0
-Cyclic Dependency,0,4,0
-Esb Usage,6,16,5
-Greedy Service,3,27,0
-Hub-Like Services,5,0,3
-Insufficient Modularization,7,24,4
-Service Intimacy,0,4,0
-Shared Persistency,19,12,6
-Unnecessary Abstraction,8,1,31
-Unversioned Api,39,0,2
+Tool,Smell,TP,FP,FN,Precision,Recall,F1
+Designite,broken modularization,0,7,0,0.0,,0.0
+Designite,hub-like services,0,0,8,,0.0,0.0
+Designite,insufficient modularization,3,0,8,1.0,0.2727272727272727,0.42857142857142855
+Designite,unnecessary abstraction,9,1,30,0.9,0.23076923076923078,0.3673469387755102
+MSANose,esb usage,0,0,11,,0.0,0.0
+MSANose,greedy service,0,0,3,,0.0,0.0
+MSANose,shared persistency,0,0,25,,0.0,0.0
+MSANose,unversioned api,39,0,2,1.0,0.9512195121951219,0.975
+Arcan,cyclic dependency,0,4,0,0.0,,0.0
+Arcan,hub-like services,0,0,8,,0.0,0.0
+Dynamic,esb usage,6,16,5,0.2727272727272727,0.5454545454545454,0.3636363636363636
+Dynamic,greedy service,3,27,0,0.1,1.0,0.18181818181818182
+Dynamic,hub-like services,5,0,3,1.0,0.625,0.7692307692307693
+Dynamic,insufficient modularization,7,24,4,0.22580645161290322,0.6363636363636364,0.3333333333333333
+Dynamic,shared persistency,19,12,6,0.6129032258064516,0.76,0.6785714285714285
+Dynamic,unnecessary abstraction,10,1,29,0.9090909090909091,0.2564102564102564,0.3999999999999999
+Dynamic,unversioned api,39,0,2,1.0,0.9512195121951219,0.975
